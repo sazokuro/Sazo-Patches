@@ -1754,6 +1754,22 @@
     "Stop after a set time": "Stop after a set time",
     "Stops in about {n} minute.": "Stops in about {n} minute.",
     "Stops in about {n} minutes.": "Stops in about {n} minutes.",
-    "Stops playing automatically once the timer finishes.": "Stops playing automatically once the timer finishes."
+    "Stops playing automatically once the timer finishes.": "Stops playing automatically once the timer finishes.",
+    "Auto-advance to next episode": "Auto-advance to next episode",
+    "Auto-fetches next episode title & resets progress bar to 00:00": "Auto-fetches next episode title & resets progress bar to 00:00",
+    "Edit Season / Episode / Title / Watch Links": "Edit Season / Episode / Title / Watch Links",
+    "Find": "Find",
+    "Get": "Get",
+    "Hide episode, season & button links editor": "Hide episode, season & button links editor",
+    "OFF — Tap to turn on": "OFF — Tap to turn on",
+    "ON — Tap to turn off": "ON — Tap to turn off",
+    "Official Watching Crunchyroll status with vertical poster, S#E#, progress bar & Watch buttons": "Official Watching Crunchyroll status with vertical poster, S#E#, progress bar & Watch buttons",
+    "Search anime (e.g. Lord of Mysteries)": "Search anime (e.g. Lord of Mysteries)",
+    "Set": "Set",
+    "Switch back one episode": "Switch back one episode",
+    "Tap to search anime and auto-fetch vertical poster, episode title & duration": "Tap to search anime and auto-fetch vertical poster, episode title & duration",
+    "Wait": "Wait",
+    "Watching Crunchyroll": "Watching Crunchyroll",
+    "When the progress bar reaches 100%, automatically start the next episode": "When the progress bar reaches 100%, automatically start the next episode"
   }
 }

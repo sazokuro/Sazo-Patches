@@ -45,7 +45,7 @@ jobs:
           work/tools/hermesc --version
 
       - name: Build and test .mpp bundle
-        run: python3 scripts/build.py
+        run: rm -rf patches/build/libs/*.mpp && python3 scripts/build.py
 
       - name: Precompile Venus runtime to HBC98 (bootstrap.hbc)
         run: |

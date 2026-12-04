@@ -77,7 +77,7 @@
     if (features.experiments) selectModules([584, 1392, 1403]);
     if (features.hideAnything) selectModules([14015, 15735, 15736, 9419, 10331, 16133, 16225, 12892, 12897, 12901, 12908, 12909, 13780, 14204, 15590, 17157, 15046, 8805, 9052, 10858, 12942, 14988, 14994, 14925, 14998, 11678, 11679, 14197, 10939, 7158, 14182, 14101, 17156, 17263, 13151, 12000, 10838, 17949, 16773, 17265, 17881, 17869, 11164, 9978, 13759, 12696, 10650, 13769, 8494, 9873]);
     if (features.voiceOptions) { targetModules[584] = 1; targetModules[11372] = 1; targetModules[6145] = 1; }
-    const revision = "1.21.1";
+    const revision = "1.21.2";
     // The Discord build these patches are pinned to (DiscordPatches.kt compatibleWith); shown on the About page.
     const DISCORD_VERSION = "351.11";
     // Module 120 owns setUpDefaltReactNativeEnvironment in this exact asset.
@@ -90,7 +90,7 @@
         noTyping: false, quickDelete: false, noDelete: false, noDeleteSave: false, noDeleteLimit: 0, noDeleteEdits: true, noDeleteColor: "default", noDeleteBrightness: 50, noDeleteLogDeleted: true, noDeleteLogEdits: true, noDeleteLogOwn: false, noDeleteLogBots: false,
         jumpToTop: false, hiddenChannels: false, hiddenChannelsMenu: true, pastelize:false, pastelAll:false, pastelContent:false, platformIndicators:false, piDmHeader:true, piUserList:true, piProfile:true, piHideMobile:true, reviewDB:false, reviewWarning:true, readAll:false, readAllMode:"guilds",
         quests:false, questsVideo:true, questsPlay:true, questsActivity:true, questsEnroll:true,
-        badges:false, badgesGameTime:true, badgesUniqueGames:true, badgesCycleMinutes:15, badgesGamesAtOnce:2, badgesHoldGame:false, badgesTimedStop:false, badgesPlayMinutes:60, badgesPlatform:"desktop", badgesManualGameId:"", badgesManualGameName:"", systemFont:false, systemFontSource:"phone",
+        badges:false, badgesGameTime:true, badgesUniqueGames:true, badgesCycleMinutes:15, badgesGamesAtOnce:2, badgesHoldGame:false, badgesTimedStop:false, badgesPlayMinutes:60, badgesPlatform:"desktop", badgesManualGameId:"", badgesManualGameName:"", crunchyrollRpc:false, crMalId:0, crTitle:"Lord of Mysteries", crEpisodeTitle:"Lord of Mysteries Special: The Marked Hunter", crSeason:4, crEpisode:3, crTotalEpisodes:12, crDurationMin:19, crImageUrl:"", crSeriesId:"GEXH3W2EZ", crWatchId:"GE00378391ENUS", crAutoNext:true, systemFont:false, systemFontSource:"phone",
         systemEmoji:false, systemEmojiSource:"phone", gestures:false, gestureOwn:"edit", gestureTripleDelete:true,
         validUser:false, youBarSettings:false, splitMessages:false,
         translate:false, translateTarget:"discord", translateLanguage:"en", translateMode:"auto", translateAsk:"both", translateNote:true, translateOriginal:false, translateSkip:"",
@@ -108,7 +108,7 @@
             noTyping: false, quickDelete: false, noDelete: false, noDeleteSave: false, noDeleteLimit: 0, noDeleteEdits: true, noDeleteColor: "default", noDeleteBrightness: 50, noDeleteLogDeleted: true, noDeleteLogEdits: true, noDeleteLogOwn: false, noDeleteLogBots: false,
             jumpToTop: false, hiddenChannels: false, hiddenChannelsMenu: true, pastelize: false, pastelAll: false, pastelContent: false, platformIndicators: false, piDmHeader: true, piUserList: true, piProfile: true, piHideMobile: true, reviewDB: false, reviewWarning: true, readAll: false, readAllMode: "guilds",
             quests: false, questsVideo: true, questsPlay: true, questsActivity: true, questsEnroll: true,
-            badges: false, badgesGameTime: true, badgesUniqueGames: true, badgesCycleMinutes: 15, badgesGamesAtOnce: 2, badgesHoldGame: false, badgesTimedStop: false, badgesPlayMinutes: 60, badgesPlatform: "desktop", badgesManualGameId: "", badgesManualGameName: "", systemFont: false, systemFontSource: "phone",
+            badges: false, badgesGameTime: true, badgesUniqueGames: true, badgesCycleMinutes: 15, badgesGamesAtOnce: 2, badgesHoldGame: false, badgesTimedStop: false, badgesPlayMinutes: 60, badgesPlatform: "desktop", badgesManualGameId: "", badgesManualGameName: "", crunchyrollRpc: false, crMalId: 0, crTitle: "Lord of Mysteries", crEpisodeTitle: "Lord of Mysteries Special: The Marked Hunter", crSeason: 4, crEpisode: 3, crTotalEpisodes: 12, crDurationMin: 19, crImageUrl: "", crSeriesId: "GEXH3W2EZ", crWatchId: "GE00378391ENUS", crAutoNext: true, systemFont: false, systemFontSource: "phone",
             systemEmoji: false, systemEmojiSource: "phone", gestures: false, gestureOwn: "edit", gestureTripleDelete: true,
             validUser: false, youBarSettings: false, splitMessages: false,
             translate: false, translateTarget: "discord", translateLanguage: "en", translateMode: "auto", translateAsk: "both", translateNote: true, translateOriginal: false, translateSkip: "",
@@ -462,6 +462,10 @@
         if (key === "badgesPlatform") return badgePlatform(value);
         if (key === "badgesManualGameId") return badgeManualId(value);
         if (key === "badgesManualGameName") return typeof value === "string" ? value.trim().slice(0, 100) : "";
+        if (key === "crTitle" || key === "crEpisodeTitle" || key === "crImageUrl" || key === "crSeriesId" || key === "crWatchId") return typeof value === "string" ? value.trim().slice(0, 500) : "";
+        if (key === "crMalId" || key === "crTotalEpisodes") return Math.max(0, Math.floor(Number(value) || 0));
+        if (key === "crSeason" || key === "crEpisode") return Math.max(1, Math.floor(Number(value) || 1));
+        if (key === "crDurationMin") return Math.max(1, Math.min(240, Math.floor(Number(value) || 24)));
         if (key === "fixEmbedsSites") return fixSitesText(value);
         if (key === "fixEmbedsOptions") return fixOptionsClean(value);
         if (key === "translateSkip") return translateSkipText(value);
@@ -657,6 +661,26 @@
             if (name === settings.badgesManualGameName && status.storage !== "loading" && status.storage !== "waiting") return true;
             settings.badgesManualGameName = name; dirty.add(key); save();
             notify(key); return true;
+        }
+        if (key === "crunchyrollRpc" || key === "crAutoNext") {
+            const bVal = !!value;
+            settings[key] = bVal; dirty.add(key); save();
+            if (typeof crPresenceSync === "function") crPresenceSync();
+            notify(key); notify("badges"); crUiNotify(); return true;
+        }
+        if (key === "crTitle" || key === "crEpisodeTitle" || key === "crImageUrl" || key === "crSeriesId" || key === "crWatchId") {
+            const sVal = typeof value === "string" ? value.trim().slice(0, 500) : "";
+            settings[key] = sVal; dirty.add(key); save();
+            if (typeof crPresenceSync === "function") crPresenceSync();
+            notify(key); notify("badges"); crUiNotify(); return true;
+        }
+        if (key === "crMalId" || key === "crTotalEpisodes" || key === "crSeason" || key === "crEpisode" || key === "crDurationMin") {
+            const minV = (key === "crMalId" || key === "crTotalEpisodes") ? 0 : 1;
+            const maxV = key === "crDurationMin" ? 240 : 999999999;
+            const nVal = Math.max(minV, Math.min(maxV, Math.floor(Number(value) || minV)));
+            settings[key] = nVal; dirty.add(key); save();
+            if (typeof crPresenceSync === "function") crPresenceSync();
+            notify(key); notify("badges"); crUiNotify(); return true;
         }
         if (key === "messageHighlightThickness") {
             const mult = Number(value);
@@ -6308,6 +6332,265 @@
         questDispatch({type:"LOCAL_ACTIVITY_UPDATE", socketId:"venus-badges" + (slot ? "-" + slot : ""), pid:BADGE_PID + (slot || 0),
             activity:entry ? badgeActivityPayload(entry) : null});
     }
+
+    const CRUNCHYROLL_APP_ID = "1220030816395890798";
+    const crState = {
+        startedAt: 0,
+        endAt: 0,
+        largeAsset: null,
+        lastImageUrl: "",
+        episodesCache: {},
+        searchResults: [],
+        searching: false,
+        error: "",
+        listeners: new Set(),
+        timer: undefined,
+        tickTimer: undefined
+    };
+    function crUiNotify() {
+        crState.listeners.forEach(fn => { try { fn(); } catch (_) {} });
+    }
+    function crHttpGetJson(url) {
+        return new Promise(resolve => {
+            if (typeof global.fetch === "function") {
+                global.fetch(url, {credentials:"omit", headers:{accept:"application/json"}})
+                    .then(r => r && r.ok ? r.json() : null)
+                    .then(j => resolve(j), () => resolve(null));
+                return;
+            }
+            try {
+                const X = global.XMLHttpRequest;
+                if (!X) { resolve(null); return; }
+                const xhr = new X();
+                xhr.open("GET", url, true);
+                xhr.setRequestHeader("Accept", "application/json");
+                xhr.onload = () => {
+                    try { resolve(xhr.status >= 200 && xhr.status < 300 ? JSON.parse(xhr.responseText) : null); }
+                    catch (_) { resolve(null); }
+                };
+                xhr.onerror = () => resolve(null);
+                xhr.send();
+            } catch (_) { resolve(null); }
+        });
+    }
+    function crEnabled() { return !!(settings && settings.crunchyrollRpc); }
+    function crDurationMs() {
+        const m = Math.max(1, Math.min(240, Number(settings.crDurationMin) || 24));
+        return m * 60000;
+    }
+    function crFormatTime(ms) {
+        const totalSec = Math.max(0, Math.floor(ms / 1000));
+        const m = Math.floor(totalSec / 60), s = totalSec % 60;
+        return (m < 10 ? "0" + m : String(m)) + ":" + (s < 10 ? "0" + s : String(s));
+    }
+    function crProgressInfo() {
+        if (!crState.startedAt || !crState.endAt) return {elapsed:0, total:crDurationMs(), pct:0};
+        const total = Math.max(1000, crState.endAt - crState.startedAt);
+        const elapsed = Math.max(0, Math.min(total, Date.now() - crState.startedAt));
+        const pct = Math.min(100, Math.max(0, Math.round((elapsed / total) * 100)));
+        return {elapsed, total, pct};
+    }
+    function crSeasonEpCode() {
+        const s = Math.max(1, Number(settings.crSeason) || 1);
+        const e = Math.max(1, Number(settings.crEpisode) || 1);
+        return "S" + s + "E" + e;
+    }
+    function crEpisodeTitleText() {
+        const epTitle = String(settings.crEpisodeTitle || "").trim();
+        return epTitle || ("Episode " + Math.max(1, Number(settings.crEpisode) || 1));
+    }
+    function crWatchButtons() {
+        const watchId = String(settings.crWatchId || "GE00378391ENUS").trim() || "GE00378391ENUS";
+        const seriesId = String(settings.crSeriesId || "GEXH3W2EZ").trim() || "GEXH3W2EZ";
+        const watchUrl = /^https?:\/\//i.test(watchId)
+            ? watchId
+            : ("https://www.crunchyroll.com/watch/" + watchId + "?utm_source=cr_discord_server&utm_medium=discord&utm_content=watch_now_button");
+        const seriesUrl = /^https?:\/\//i.test(seriesId)
+            ? seriesId
+            : ("https://www.crunchyroll.com/series/" + seriesId + "?utm_source=cr_discord_server&utm_medium=discord&utm_content=view_series_button");
+        return {
+            buttons: ["Watch", "Watch"],
+            button_urls: [watchUrl, seriesUrl]
+        };
+    }
+    function crActivityPayload() {
+        if (!crEnabled()) return null;
+        if (!crState.startedAt || !crState.endAt || Date.now() >= crState.endAt) {
+            crState.startedAt = Date.now();
+            crState.endAt = crState.startedAt + crDurationMs();
+        }
+        const title = String(settings.crTitle || "Crunchyroll").trim() || "Crunchyroll";
+        const epTitle = crEpisodeTitleText();
+        const seCode = crSeasonEpCode();
+        const btns = crWatchButtons();
+        const large = crState.largeAsset || (settings.crImageUrl ? String(settings.crImageUrl) : null);
+        const assets = {large_text: seCode};
+        if (large) assets.large_image = large;
+        return {
+            name: "Crunchyroll",
+            application_id: CRUNCHYROLL_APP_ID,
+            platform: "crunchyroll",
+            type: 3,
+            details: title,
+            state: epTitle,
+            timestamps: {start: crState.startedAt, end: crState.endAt},
+            assets,
+            buttons: btns.buttons,
+            metadata: {button_urls: btns.button_urls},
+            flags: 0
+        };
+    }
+    async function crResolveExternalAssets() {
+        if (!crEnabled()) return;
+        const imgUrl = String(settings.crImageUrl || "").trim();
+        if (!imgUrl || (imgUrl === crState.lastImageUrl && crState.largeAsset)) return;
+        crState.lastImageUrl = imgUrl;
+        const appIds = [CRUNCHYROLL_APP_ID];
+        if (badges.current && badges.current.game && badges.current.game.id) appIds.push(badges.current.game.id);
+        appIds.push("356869127241072640");
+        for (const appId of appIds) {
+            try {
+                const ext = await questRequest("/applications/" + appId + "/external-assets", {urls:[imgUrl]}, false, "post", () => crEnabled());
+                const body = ext && ext.body;
+                if (Array.isArray(body) && body[0] && body[0].external_asset_path) {
+                    crState.largeAsset = "mp:" + String(body[0].external_asset_path).replace(/^mp:/, "");
+                    crPresenceSync();
+                    notify("badges"); crUiNotify();
+                    break;
+                }
+            } catch (_) {}
+        }
+    }
+    function crScheduleTimers() {
+        if (crState.timer !== undefined) { clearTimeout(crState.timer); crState.timer = undefined; }
+        if (crState.tickTimer !== undefined) { clearTimeout(crState.tickTimer); crState.tickTimer = undefined; }
+        if (!crEnabled()) return;
+        const left = Math.max(2000, (crState.endAt || (Date.now() + crDurationMs())) - Date.now());
+        crState.timer = later(() => {
+            crState.timer = undefined;
+            if (!crEnabled()) return;
+            if (settings.crAutoNext) {
+                const nextEp = (Number(settings.crEpisode) || 1) + 1;
+                const total = Number(settings.crTotalEpisodes) || 0;
+                const ep = (total > 0 && nextEp > total) ? 1 : nextEp;
+                crSetEpisodeNumber(ep, true);
+            } else {
+                crRestartTimer();
+            }
+        }, left, false);
+        crState.tickTimer = later(function crTick() {
+            crState.tickTimer = undefined;
+            if (!crEnabled()) return;
+            notify("badges"); crUiNotify();
+            crState.tickTimer = later(crTick, 5000, false);
+        }, 5000, false);
+    }
+    function crPresenceSync() {
+        const active = crEnabled();
+        if (active) {
+            if (!crState.startedAt || !crState.endAt) {
+                crState.startedAt = Date.now();
+                crState.endAt = crState.startedAt + crDurationMs();
+            }
+            crResolveExternalAssets();
+            crScheduleTimers();
+        } else {
+            crState.startedAt = 0;
+            crState.endAt = 0;
+            if (crState.timer !== undefined) { clearTimeout(crState.timer); crState.timer = undefined; }
+            if (crState.tickTimer !== undefined) { clearTimeout(crState.tickTimer); crState.tickTimer = undefined; }
+        }
+        questDispatch({
+            type: "LOCAL_ACTIVITY_UPDATE",
+            socketId: "venus-crunchyroll",
+            pid: BADGE_PID + 99,
+            activity: active ? crActivityPayload() : null
+        });
+        notify("badges"); crUiNotify();
+    }
+    function crRestartTimer() {
+        crState.startedAt = Date.now();
+        crState.endAt = crState.startedAt + crDurationMs();
+        crPresenceSync();
+    }
+    async function crFetchEpisodes(malId) {
+        if (!malId) return [];
+        if (Array.isArray(crState.episodesCache[malId])) return crState.episodesCache[malId];
+        const j = await crHttpGetJson("https://api.jikan.moe/v4/anime/" + malId + "/episodes?page=1");
+        const list = Array.isArray(j && j.data) ? j.data : [];
+        if (list.length) crState.episodesCache[malId] = list;
+        return list;
+    }
+    async function crSetEpisodeNumber(epNum, restart) {
+        const ep = Math.max(1, Number(epNum) || 1);
+        setSetting("crEpisode", ep);
+        const malId = Number(settings.crMalId) || 0;
+        if (malId) {
+            const list = await crFetchEpisodes(malId);
+            const found = list.find(x => x && Number(x.mal_id) === ep);
+            if (found && typeof found.title === "string" && found.title.trim()) {
+                setSetting("crEpisodeTitle", found.title.trim());
+            }
+        }
+        if (restart) crRestartTimer();
+        else crPresenceSync();
+    }
+    async function crSearchAnime(query) {
+        const q = String(query || "").trim();
+        if (!q) return;
+        crState.searching = true;
+        crState.error = "";
+        notify("badges"); crUiNotify();
+        const j = await crHttpGetJson("https://api.jikan.moe/v4/anime?q=" + encodeURIComponent(q) + "&limit=8&sfw=true");
+        if (j && Array.isArray(j.data)) {
+            crState.searchResults = j.data.map(item => {
+                const durMatch = String(item && item.duration || "").match(/(\d+)\s*min/i);
+                const durMin = durMatch ? Math.max(1, Number(durMatch[1])) : 24;
+                const img = (item && item.images && item.images.jpg && (item.images.jpg.large_image_url || item.images.jpg.image_url)) || "";
+                let seasonGuess = 1;
+                const sMatch = String(item.title_english || item.title || "").match(/Season\s*(\d+)|(\d+)(?:nd|rd|th)\s*Season/i);
+                if (sMatch) seasonGuess = Number(sMatch[1] || sMatch[2]) || 1;
+                return {
+                    malId: Number(item.mal_id) || 0,
+                    title: String(item.title_english || item.title || "Anime").trim(),
+                    episodes: Number(item.episodes) || 0,
+                    durationMin: durMin,
+                    imageUrl: img,
+                    seasonGuess,
+                    year: item.year || (item.aired && item.aired.prop && item.aired.prop.from && item.aired.prop.from.year) || ""
+                };
+            });
+            if (!crState.searchResults.length) crState.error = "No anime found for: " + q;
+        } else {
+            crState.searchResults = [];
+            crState.error = "Search request failed. Check connection and try again.";
+        }
+        crState.searching = false;
+        notify("badges"); crUiNotify();
+    }
+    async function crSelectAnime(item) {
+        if (!item) return;
+        crState.largeAsset = null;
+        crState.lastImageUrl = "";
+        setSetting("crMalId", item.malId || 0);
+        setSetting("crTitle", item.title || "Anime");
+        setSetting("crTotalEpisodes", item.episodes || 0);
+        setSetting("crDurationMin", item.durationMin || 24);
+        setSetting("crImageUrl", item.imageUrl || "");
+        setSetting("crSeason", item.seasonGuess || 1);
+        setSetting("crEpisode", 1);
+        setSetting("crEpisodeTitle", "Episode 1");
+        if (!crEnabled()) setSetting("crunchyrollRpc", true);
+        crRestartTimer();
+        if (item.malId) {
+            const list = await crFetchEpisodes(item.malId);
+            const ep1 = list.find(x => x && Number(x.mal_id) === 1) || list[0];
+            if (ep1 && typeof ep1.title === "string" && ep1.title.trim()) {
+                setSetting("crEpisodeTitle", ep1.title.trim());
+            }
+        }
+    }
+
     // Every game playing right now: the one that rotates for Unique games, then the ones kept running for Game time.
     function badgeEntries() { return [badges.current].concat(badges.extra).filter(Boolean); }
     function badgeGamesAtOnce() { return settings.badgesGameTime ? badgeAtOnce(settings.badgesGamesAtOnce) : 1; }
@@ -6528,6 +6811,7 @@
         if (id) badgeSetUser(id);
         badgeAdoptLegacyGrant();
         if (!enabled("badges")) return;
+        if (crEnabled()) later(crPresenceSync, 2500, false);
         if (badges.current) badgeEntries().forEach((entry, i) => badgePresence(entry, i)); else badgesStart(6000);
     }
     function badgesAttachStore(store) {
@@ -6551,6 +6835,7 @@
     function badgesLoaded() {
         badgeSetUser(badges.user || currentId() || null);
         badgeAdoptLegacyGrant();
+        if (crEnabled()) later(crPresenceSync, 2000, false);
         if (badges.user && !badges.current) badgesStart(4000);
     }
     function badgesSettingChanged(key, value) {
@@ -6583,7 +6868,11 @@
         if (!store || badges.patchedRunning || typeof store.getActivities !== "function") return exports;
         badges.patchedRunning = true;
         const inject = list => {
-            const arr = Array.isArray(list) ? list : [];
+            let arr = Array.isArray(list) ? list : [];
+            if (crEnabled() && !arr.some(a => a && a.application_id === CRUNCHYROLL_APP_ID)) {
+                const crAct = crActivityPayload();
+                if (crAct) arr = [crAct].concat(arr);
+            }
             if (!badgeNeedsGame()) return arr;
             const active = badgeEntries();
             if (!active.length) return arr;
@@ -7028,6 +7317,9 @@
         React.useEffect(() => { if (enabled("badges")) badgeRefreshDirectory(false); }, []);
         const [advanced, setAdvanced] = React.useState(false), [granting, setGranting] = React.useState(false);
         const [pickingGame, setPickingGame] = React.useState(false), [gameQuery, setGameQuery] = React.useState("");
+        const [pickingAnime, setPickingAnime] = React.useState(false), [animeQuery, setAnimeQuery] = React.useState(""), [editingCrEp, setEditingCrEp] = React.useState(false);
+        const [, crForceRedraw] = React.useState(0);
+        React.useEffect(() => { const fn = () => crForceRedraw(n => n + 1); crState.listeners.add(fn); return () => { crState.listeners.delete(fn); }; }, []);
         const ui = reviewUI(), s = badgeCardStyles();
         if (!RN) return null;
         const Group = ui.TableRowGroup || RN.View, Switch = ui.TableSwitchRow, on = enabled("badges"), Button = inspectedExport(5479, "Button");
@@ -7095,6 +7387,103 @@
                         inputWithButton(ui, "searchInput", {value:gameQuery, placeholder:tr("Search game name or paste App ID"), autoCorrect:false, editable:true},
                             text => setGameQuery(String(text || "")), "Lock ID", () => { if (directId) pickGame(directId, ""); }, !directId),
                         matches.map(g => actionRow(ui, "g:" + g.id, g.name, g.id, () => pickGame(g.id, g.name), false, false, rowIcon(9514, "GameControllerIcon")))) : null);
+            })(),
+                        (() => {
+                const crOn = crEnabled(), prog = crProgressInfo();
+                const seCode = crSeasonEpCode(), epTitle = crEpisodeTitleText();
+                const totalEps = Number(settings.crTotalEpisodes) || 0;
+                const toggleCr = () => { haptic("ImpactLight"); animateLayout(); setSetting("crunchyrollRpc", !crOn); };
+                return el(Group, {key:"crunchyroll", title:"Crunchyroll Watching RPC"},
+                    Switch ? el(Switch, {
+                        key: "crSwitch",
+                        label: tr("Watching Crunchyroll"),
+                        subLabel: crOn ? (String(settings.crTitle || "Anime") + " • " + seCode + " (" + prog.pct + "%)") : tr("Official Watching Crunchyroll status with vertical poster, S#E#, progress bar & Watch buttons"),
+                        icon: rowIcon(9514, "GameControllerIcon"),
+                        value: crOn,
+                        disabled: false,
+                        onValueChange: v => { haptic("ImpactLight"); animateLayout(); setSetting("crunchyrollRpc", !!v); },
+                        onChange: v => { haptic("ImpactLight"); animateLayout(); setSetting("crunchyrollRpc", typeof v === "boolean" ? v : !crOn); }
+                    }) : actionRow(ui, "crSwitchFallback", "Watching Crunchyroll", crOn ? "ON — Tap to turn off" : "OFF — Tap to turn on", toggleCr, false, false, rowIcon(9514, "GameControllerIcon")),
+                    crOn ? el(RN.View, {key:"crCard", style:[s.card, {gap:10}]},
+                        el(RN.View, {style:{flexDirection:"row", alignItems:"center", gap:12}},
+                            settings.crImageUrl ? el(RN.Image, {source:{uri:String(settings.crImageUrl)}, style:{width:60, height:90, borderRadius:8, backgroundColor:"#1e1f22"}}) : null,
+                            el(RN.View, {style:{flex:1, gap:3}},
+                                badgeText("Watching Crunchyroll", "text-xs/semibold", "text-muted", {color:"#b5bac1", fontSize:12, fontWeight:"600"}),
+                                badgeText(String(settings.crTitle || "Select an Anime"), "text-md/semibold", "header-primary", {color:"#f2f3f5", fontSize:15, fontWeight:"700"}),
+                                badgeText(epTitle, "text-sm/normal", "text-muted", {color:"#dbdee1", fontSize:13}),
+                                badgeText(seCode + (totalEps ? " • " + totalEps + " eps" : ""), "text-xs/medium", "text-muted", {color:"#949ba4", fontSize:12}),
+                                el(RN.View, {style:[s.track, {marginTop:4}]},
+                                    el(RN.View, {style:[s.fill, {width:prog.pct + "%", backgroundColor:"#5865f2"}]})),
+                                badgeText(crFormatTime(prog.elapsed) + " / " + crFormatTime(prog.total) + " (" + prog.pct + "%)", "text-xs/medium", "text-muted", {color:"#949ba4", fontSize:11})))
+                    ) : null,
+                    actionRow(ui, "crPick",
+                        String(settings.crTitle || "Search & pick anime"),
+                        crOn ? (seCode + " - " + epTitle + " • Tap to search anime") : tr("Tap to search anime and auto-fetch vertical poster, episode title & duration"),
+                        () => { haptic("SELECTION"); animateLayout(); setPickingAnime(!pickingAnime); },
+                        false, false, rowIcon(9514, "GameControllerIcon")),
+                    pickingAnime ? el(RN.View, {key:"crPicker", style:[s.card, {gap:10}]},
+                        inputWithButton(ui, "crSearchInput",
+                            {value:animeQuery, placeholder:tr("Search anime (e.g. Lord of Mysteries)"), autoCorrect:false, editable:true, returnKeyType:"search", onSubmitEditing:() => crSearchAnime(animeQuery)},
+                            text => setAnimeQuery(String(text && text.nativeEvent ? text.nativeEvent.text : (text || ""))),
+                            crState.searching ? "Wait" : "Find",
+                            () => { haptic("SELECTION"); crSearchAnime(animeQuery); },
+                            !animeQuery.trim() || crState.searching),
+                        crState.error ? badgeText(crState.error, "text-xs/medium", "text-muted", {color:"#f23f43", fontSize:12}) : null,
+                        crState.searchResults.map(item => actionRow(ui, "cr:" + item.malId,
+                            item.title + (item.year ? " (" + item.year + ")" : ""),
+                            (item.episodes ? item.episodes + " eps • " : "") + item.durationMin + "m per ep",
+                            () => { haptic("SELECTION"); animateLayout(); setPickingAnime(false); crSelectAnime(item); },
+                            false, false,
+                            item.imageUrl ? el(RN.Image, {source:{uri:item.imageUrl}, style:{width:32, height:48, borderRadius:6}}) : rowIcon(9514, "GameControllerIcon")))) : null,
+                    crOn ? actionRow(ui, "crNextEp",
+                        "Next episode (E" + ((Number(settings.crEpisode) || 1) + 1) + ")",
+                        "Auto-fetches next episode title & resets progress bar to 00:00",
+                        () => { haptic("SELECTION"); animateLayout(); crSetEpisodeNumber((Number(settings.crEpisode) || 1) + 1, true); },
+                        false, false, rowIcon(11630, "RefreshIcon")) : null,
+                    crOn && (Number(settings.crEpisode) || 1) > 1 ? actionRow(ui, "crPrevEp",
+                        "Previous episode (E" + Math.max(1, (Number(settings.crEpisode) || 1) - 1) + ")",
+                        "Switch back one episode",
+                        () => { haptic("SELECTION"); animateLayout(); crSetEpisodeNumber(Math.max(1, (Number(settings.crEpisode) || 1) - 1), true); },
+                        false, false, rowIcon(11630, "RefreshIcon")) : null,
+                    crOn ? actionRow(ui, "crEditEp",
+                        editingCrEp ? "Hide episode, season & button links editor" : "Edit Season / Episode / Title / Watch Links",
+                        seCode + " • " + (settings.crDurationMin || 24) + " min",
+                        () => { haptic("SELECTION"); animateLayout(); setEditingCrEp(!editingCrEp); },
+                        false, false, rowIcon(11630, "RefreshIcon")) : null,
+                    crOn && editingCrEp ? el(RN.View, {key:"crEditor", style:[s.card, {gap:10}]},
+                        inputWithButton(ui, "crSeasonIn",
+                            {value:String(settings.crSeason || 1), placeholder:"Season number (e.g. 4 for S4E3)", keyboardType:"numeric", editable:true},
+                            v => setSetting("crSeason", Math.max(1, Number(String(v).replace(/[^0-9]/g, "")) || 1)),
+                            "Use", () => { haptic("SELECTION"); crPresenceSync(); }, false),
+                        inputWithButton(ui, "crEpIn",
+                            {value:String(settings.crEpisode || 1), placeholder:"Episode number (e.g. 3 for S4E3)", keyboardType:"numeric", editable:true},
+                            v => setSetting("crEpisode", Math.max(1, Number(String(v).replace(/[^0-9]/g, "")) || 1)),
+                            "Get", () => { haptic("SELECTION"); crSetEpisodeNumber(settings.crEpisode, true); }, false),
+                        inputWithButton(ui, "crEpTitleIn",
+                            {value:String(settings.crEpisodeTitle || ""), placeholder:"Episode title (2nd line)", editable:true},
+                            v => setSetting("crEpisodeTitle", String(v || "")),
+                            "Use", () => { haptic("SELECTION"); crPresenceSync(); }, false),
+                        inputWithButton(ui, "crDurIn",
+                            {value:String(settings.crDurationMin || 24), placeholder:"Duration (minutes)", keyboardType:"numeric", editable:true},
+                            v => setSetting("crDurationMin", Math.max(1, Math.min(240, Number(String(v).replace(/[^0-9]/g, "")) || 24))),
+                            "Set", () => { haptic("SELECTION"); crRestartTimer(); }, false),
+                        inputWithButton(ui, "crWatchIdIn",
+                            {value:String(settings.crWatchId || ""), placeholder:"Crunchyroll Watch ID or URL (Button 1)", autoCorrect:false, editable:true},
+                            v => setSetting("crWatchId", String(v || "").trim()),
+                            "Use", () => { haptic("SELECTION"); crPresenceSync(); }, false),
+                        inputWithButton(ui, "crSeriesIdIn",
+                            {value:String(settings.crSeriesId || ""), placeholder:"Crunchyroll Series ID or URL (Button 2)", autoCorrect:false, editable:true},
+                            v => setSetting("crSeriesId", String(v || "").trim()),
+                            "Use", () => { haptic("SELECTION"); crPresenceSync(); }, false)) : null,
+                    crOn && Switch ? el(Switch, {
+                        key: "crAutoNextSwitch",
+                        label: tr("Auto-advance to next episode"),
+                        subLabel: tr("When the progress bar reaches 100%, automatically start the next episode"),
+                        value: !!settings.crAutoNext,
+                        disabled: false,
+                        onValueChange: v => { haptic("ImpactLight"); setSetting("crAutoNext", !!v); },
+                        onChange: v => { haptic("ImpactLight"); setSetting("crAutoNext", typeof v === "boolean" ? v : !settings.crAutoNext); }
+                    }) : null);
             })(),
             on ? el(Group, {key:"actions", title:tr("Manage")},
                 badges.current && settings.badgesUniqueGames && !badgeManualLockedId() && !badgeVarietyDone() ? actionRow(ui, "next", "Switch to the next game now", null, () => { haptic("SELECTION"); badgeNextGame(); }, false, false, rowIcon(9514, "GameControllerIcon")) : null,

@@ -1,3 +1,9 @@
+## [1.21.2](https://github.com/sazokuro/Sazo-Patches/compare/v1.21.1...v1.21.2) (2026-12-04)
+
+### 🐛 Bug Fixes
+
+* **Discord - Crunchyroll RPC:** Fixed Watching Crunchyroll toggle switch state, shorten search button to Find, add JSON HTTP fetcher, and update icon IDs
+
 ## [1.21.1](https://github.com/sazokuro/Sazo-Patches/compare/v1.21.0...v1.21.1) (2026-11-03)
 
 ### 🐛 Bug Fixes
