@@ -77,7 +77,7 @@
     if (features.experiments) selectModules([584, 1392, 1403]);
     if (features.hideAnything) selectModules([14015, 15735, 15736, 9419, 10331, 16133, 16225, 12892, 12897, 12901, 12908, 12909, 13780, 14204, 15590, 17157, 15046, 8805, 9052, 10858, 12942, 14988, 14994, 14925, 14998, 11678, 11679, 14197, 10939, 7158, 14182, 14101, 17156, 17263, 13151, 12000, 10838, 17949, 16773, 17265, 17881, 17869, 11164, 9978, 13759, 12696, 10650, 13769, 8494, 9873]);
     if (features.voiceOptions) { targetModules[584] = 1; targetModules[11372] = 1; targetModules[6145] = 1; }
-    const revision = "1.21.7";
+    const revision = "1.21.8";
     // The Discord build these patches are pinned to (DiscordPatches.kt compatibleWith); shown on the About page.
     const DISCORD_VERSION = "351.11";
     // Module 120 owns setUpDefaltReactNativeEnvironment in this exact asset.
@@ -90,7 +90,7 @@
         noTyping: false, quickDelete: false, noDelete: false, noDeleteSave: false, noDeleteLimit: 0, noDeleteEdits: true, noDeleteColor: "default", noDeleteBrightness: 50, noDeleteLogDeleted: true, noDeleteLogEdits: true, noDeleteLogOwn: false, noDeleteLogBots: false,
         jumpToTop: false, hiddenChannels: false, hiddenChannelsMenu: true, pastelize:false, pastelAll:false, pastelContent:false, platformIndicators:false, piDmHeader:true, piUserList:true, piProfile:true, piHideMobile:true, reviewDB:false, reviewWarning:true, readAll:false, readAllMode:"guilds",
         quests:false, questsVideo:true, questsPlay:true, questsActivity:true, questsEnroll:true,
-        badges:false, badgesGameTime:true, badgesUniqueGames:true, badgesCycleMinutes:15, badgesGamesAtOnce:2, badgesHoldGame:false, badgesTimedStop:false, badgesPlayMinutes:60, badgesPlatform:"desktop", badgesManualGameId:"", badgesManualGameName:"", crunchyrollRpc:false, crMalId:161645, crTitle:"The Apothecary Diaries", crEpisodeTitle:"Maomao", crSeason:1, crEpisode:1, crTotalEpisodes:24, crTotalSeasons:2, crDurationMin:23, crDurationSec:1370, crImageUrl:"https://www.crunchyroll.com/imgsrv/display/thumbnail/1560x2340/catalog/crunchyroll/e4e80c83c792d81c138e420874a44642.png", crSeriesId:"G3KHEVDJ7", crWatchId:"G9DUE587X", crAutoNext:true, systemFont:false, systemFontSource:"phone",
+        badges:false, badgesGameTime:true, badgesUniqueGames:true, badgesCycleMinutes:15, badgesGamesAtOnce:2, badgesHoldGame:false, badgesTimedStop:false, badgesPlayMinutes:60, badgesPlatform:"desktop", badgesManualGameId:"", badgesManualGameName:"", crunchyrollRpc:false, crMalId:20583, crTitle:"HAIKYU!!", crEpisodeTitle:"The End & The Beginning", crSeason:1, crEpisode:1, crTotalEpisodes:25, crTotalSeasons:4, crDurationMin:24, crDurationSec:1440, crImageUrl:"https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20464-eW7ZDBOcn74a.png", crSeriesId:"GY8VM8MWY", crWatchId:"GR751KNZY", crAutoNext:true, systemFont:false, systemFontSource:"phone",
         systemEmoji:false, systemEmojiSource:"phone", gestures:false, gestureOwn:"edit", gestureTripleDelete:true,
         validUser:false, youBarSettings:false, splitMessages:false,
         translate:false, translateTarget:"discord", translateLanguage:"en", translateMode:"auto", translateAsk:"both", translateNote:true, translateOriginal:false, translateSkip:"",
@@ -108,7 +108,7 @@
             noTyping: false, quickDelete: false, noDelete: false, noDeleteSave: false, noDeleteLimit: 0, noDeleteEdits: true, noDeleteColor: "default", noDeleteBrightness: 50, noDeleteLogDeleted: true, noDeleteLogEdits: true, noDeleteLogOwn: false, noDeleteLogBots: false,
             jumpToTop: false, hiddenChannels: false, hiddenChannelsMenu: true, pastelize: false, pastelAll: false, pastelContent: false, platformIndicators: false, piDmHeader: true, piUserList: true, piProfile: true, piHideMobile: true, reviewDB: false, reviewWarning: true, readAll: false, readAllMode: "guilds",
             quests: false, questsVideo: true, questsPlay: true, questsActivity: true, questsEnroll: true,
-            badges: false, badgesGameTime: true, badgesUniqueGames: true, badgesCycleMinutes: 15, badgesGamesAtOnce: 2, badgesHoldGame: false, badgesTimedStop: false, badgesPlayMinutes: 60, badgesPlatform: "desktop", badgesManualGameId: "", badgesManualGameName: "", crunchyrollRpc: false, crMalId: 161645, crTitle: "The Apothecary Diaries", crEpisodeTitle: "Maomao", crSeason: 1, crEpisode: 1, crTotalEpisodes: 24, crTotalSeasons: 2, crDurationMin: 23, crDurationSec: 1370, crImageUrl: "https://www.crunchyroll.com/imgsrv/display/thumbnail/1560x2340/catalog/crunchyroll/e4e80c83c792d81c138e420874a44642.png", crSeriesId: "G3KHEVDJ7", crWatchId: "G9DUE587X", crAutoNext: true, systemFont: false, systemFontSource: "phone",
+            badges: false, badgesGameTime: true, badgesUniqueGames: true, badgesCycleMinutes: 15, badgesGamesAtOnce: 2, badgesHoldGame: false, badgesTimedStop: false, badgesPlayMinutes: 60, badgesPlatform: "desktop", badgesManualGameId: "", badgesManualGameName: "", crunchyrollRpc: false, crMalId: 20583, crTitle: "HAIKYU!!", crEpisodeTitle: "The End & The Beginning", crSeason: 1, crEpisode: 1, crTotalEpisodes: 25, crTotalSeasons: 4, crDurationMin: 24, crDurationSec: 1440, crImageUrl: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20464-eW7ZDBOcn74a.png", crSeriesId: "GY8VM8MWY", crWatchId: "GR751KNZY", crAutoNext: true, systemFont: false, systemFontSource: "phone",
             systemEmoji: false, systemEmojiSource: "phone", gestures: false, gestureOwn: "edit", gestureTripleDelete: true,
             validUser: false, youBarSettings: false, splitMessages: false,
             translate: false, translateTarget: "discord", translateLanguage: "en", translateMode: "auto", translateAsk: "both", translateNote: true, translateOriginal: false, translateSkip: "",
@@ -6339,6 +6339,15 @@
 
     const CRUNCHYROLL_APP_ID = "981509069309354054";
     const CR_PRESET_EPISODES = {
+        "20583": [
+            "The End & The Beginning", "Karasuno High School Volleyball Club", "The Formidable Ally", "The View From the Summit",
+            "A Coward's Anxiety", "An Interesting Team", "Versus the Great King", "He Who Is Called \"Ace\"",
+            "A Toss to the Ace", "Yearning", "Decision", "The Neko and Karasu Reunion",
+            "Rival", "Formidable Opponents", "Revival", "Winners and Losers",
+            "The Iron Wall", "Guarding Your Back", "Conductors", "Oikawa Toru Is Not a Genius",
+            "Senpai's True Abilities", "Evolution", "The Point That Changes the Momentum", "Removing the \"Solitary King\"",
+            "The Third Day"
+        ],
         "339": [
             "Layer 01: Weird", "Layer 02: Girls", "Layer 03: Psyche", "Layer 04: Religion",
             "Layer 05: Distortion", "Layer 06: Kids", "Layer 07: Society", "Layer 08: Rumors",
@@ -6349,6 +6358,14 @@
             "Leaping Classrooms", "The Long Goodbye", "Tower of Babel", "Laughing Dog",
             "This Salmon Forgot It's a Salmon", "Summer and the Demon", "The Young Man and the Sea", "Two Years' Odyssey"
         ],
+        "54492": [
+            "Maomao", "Chilly Apothecary", "The Unsettling Ghost Problem", "The Threat",
+            "Covert Operations", "The Garden Party", "Homecoming", "Wheat Stalks",
+            "Suicide or Murder", "Honey", "Reducing Two to One", "The Eunuch and the Courtesan",
+            "Serving in the Outer Court", "The New Pure Consort", "Raw Fish", "Lead",
+            "A Jaunt Around Town", "Lakan", "Chance or Something More", "Thornapple",
+            "Buyout Contract", "Blue Roses", "Balsam and Woodsorrel", "Jinshi and Maomao"
+        ],
         "161645": [
             "Maomao", "Chilly Apothecary", "The Unsettling Ghost Problem", "The Threat",
             "Covert Operations", "The Garden Party", "Homecoming", "Wheat Stalks",
@@ -6357,6 +6374,11 @@
             "A Jaunt Around Town", "Lakan", "Chance or Something More", "Thornapple",
             "Buyout Contract", "Blue Roses", "Balsam and Woodsorrel", "Jinshi and Maomao"
         ],
+        "52299": [
+            "I'm Used to It", "If I Had One More Chance", "It's Like a Game", "I've Gotta Get Stronger",
+            "A Pretty Good Deal", "The Real Hunt Begins", "Let's See How Far I Can Go", "This Is Frustrating",
+            "You've Been Hiding Your Skills", "What Is This, a Picnic?", "A Knight Who Defends an Empty Throne", "Arise"
+        ],
         "151807": [
             "I'm Used to It", "If I Had One More Chance", "It's Like a Game", "I've Gotta Get Stronger",
             "A Pretty Good Deal", "The Real Hunt Begins", "Let's See How Far I Can Go", "This Is Frustrating",
@@ -6364,22 +6386,23 @@
         ]
     };
     const CR_INSTANT_CATALOG = [
-        {malId:161645, seriesId:"G3KHEVDJ7", watchId:"G9DUE587X", title:"The Apothecary Diaries", epTitle:"Maomao", season:1, totalSeasons:2, episode:1, episodes:24, durationSec:1370, year:2023, imageUrl:"https://www.crunchyroll.com/imgsrv/display/thumbnail/1560x2340/catalog/crunchyroll/e4e80c83c792d81c138e420874a44642.png"},
-        {malId:151807, seriesId:"GDKHZEJ0K", watchId:"G9DUE587X", title:"Solo Leveling", epTitle:"I'm Used to It", season:1, totalSeasons:2, episode:1, episodes:12, durationSec:1420, year:2024, imageUrl:"https://www.crunchyroll.com/imgsrv/display/thumbnail/1560x2340/catalog/crunchyroll/13ae20d389c66a1f0c8bf190a66ac9ad.png"},
+        {malId:20583, seriesId:"GY8VM8MWY", watchId:"GR751KNZY", title:"HAIKYU!!", epTitle:"The End & The Beginning", season:1, totalSeasons:4, episode:1, episodes:25, durationSec:1440, year:2014, imageUrl:"https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20464-eW7ZDBOcn74a.png"},
+        {malId:54492, seriesId:"G3KHEVDJ7", watchId:"G9DUE587X", title:"The Apothecary Diaries", epTitle:"Maomao", season:1, totalSeasons:2, episode:1, episodes:24, durationSec:1370, year:2023, imageUrl:"https://www.crunchyroll.com/imgsrv/display/thumbnail/1560x2340/catalog/crunchyroll/e4e80c83c792d81c138e420874a44642.png"},
+        {malId:52299, seriesId:"GDKHZEJ0K", watchId:"G9DUE587X", title:"Solo Leveling", epTitle:"I'm Used to It", season:1, totalSeasons:2, episode:1, episodes:12, durationSec:1420, year:2024, imageUrl:"https://www.crunchyroll.com/imgsrv/display/thumbnail/1560x2340/catalog/crunchyroll/13ae20d389c66a1f0c8bf190a66ac9ad.png"},
         {malId:339, seriesId:"G6497Z43Y", watchId:"G9DUE587X", title:"Serial Experiments Lain", epTitle:"Layer 01: Weird", season:1, totalSeasons:1, episode:1, episodes:13, durationSec:1430, year:1998, imageUrl:"https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx339-443235.jpg"},
         {malId:48849, seriesId:"GEXH3W49E", watchId:"G9DUE587X", title:"Sonny Boy", epTitle:"The Island at the Far End of Summer", season:1, totalSeasons:1, episode:1, episodes:12, durationSec:1440, year:2021, imageUrl:"https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx132126-db5faR0cM1TV.jpg"},
         {malId:169844, seriesId:"GEXH3W2EZ", watchId:"GE00378391ENUS", title:"Lord of Mysteries", epTitle:"Lord of Mysteries Special: The Marked Hunter", season:1, totalSeasons:1, episode:1, episodes:12, durationSec:1128, year:2025, imageUrl:"https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx169844-g5d8ce3K3nB4.jpg"},
         {malId:21, seriesId:"GRMG8ZQZR", watchId:"GRDQK39GY", title:"One Piece", epTitle:"I'm Luffy! The Man Who's Gonna Be King of the Pirates!", season:1, totalSeasons:1, episode:1, episodes:1122, durationSec:1430, year:1999, imageUrl:"https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21-YCDoj1EkAxFn.jpg"},
-        {malId:113415, seriesId:"GRDV0019R", watchId:"G62P00736", title:"Jujutsu Kaisen", epTitle:"Ryomen Sukuna", season:1, totalSeasons:2, episode:1, episodes:24, durationSec:1435, year:2020, imageUrl:"https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx113415-bbBWj4pEFseh.jpg"},
-        {malId:101922, seriesId:"GY5P48XEY", watchId:"G6497Z43Y", title:"Demon Slayer: Kimetsu no Yaiba", epTitle:"Cruelty", season:1, totalSeasons:4, episode:1, episodes:26, durationSec:1425, year:2019, imageUrl:"https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101922-WBsBl0ClmgYL.jpg"},
-        {malId:154587, seriesId:"GG5H5XQX4", watchId:"G0DUN0271", title:"Frieren: Beyond Journey's End", epTitle:"The Journey's End", season:1, totalSeasons:1, episode:1, episodes:28, durationSec:1440, year:2023, imageUrl:"https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx154587-gHSraOSa0nBG.jpg"},
-        {malId:171018, seriesId:"GG5H5XQ0D", watchId:"G0DUN0271", title:"DAN DA DAN", epTitle:"That's How Love Starts, Ya Know!", season:1, totalSeasons:1, episode:1, episodes:12, durationSec:1430, year:2024, imageUrl:"https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx171018-2ldCj6QyWUOa.jpg"},
-        {malId:127230, seriesId:"GEXH3WKK0", watchId:"GG1U2413M", title:"Chainsaw Man", epTitle:"Dog & Chainsaw", season:1, totalSeasons:1, episode:1, episodes:12, durationSec:1435, year:2022, imageUrl:"https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx127230-FlochcFsyoF4.png"},
-        {malId:153288, seriesId:"GG5H5XQ7D", watchId:"G0DUN0271", title:"Kaiju No. 8", epTitle:"The Man Who Became a Kaiju", season:1, totalSeasons:1, episode:1, episodes:12, durationSec:1415, year:2024, imageUrl:"https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx153288-tD2OmKy5ceab.jpg"},
-        {malId:116674, seriesId:"G63VGG2NY", watchId:"G62P00736", title:"BLEACH: Thousand-Year Blood War", epTitle:"The Blood Warfare", season:1, totalSeasons:3, episode:1, episodes:13, durationSec:1450, year:2022, imageUrl:"https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx116674-p3zK4PUX2Aag.jpg"},
+        {malId:40748, seriesId:"GRDV0019R", watchId:"G62P00736", title:"Jujutsu Kaisen", epTitle:"Ryomen Sukuna", season:1, totalSeasons:2, episode:1, episodes:24, durationSec:1435, year:2020, imageUrl:"https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx113415-bbBWj4pEFseh.jpg"},
+        {malId:38000, seriesId:"GY5P48XEY", watchId:"G6497Z43Y", title:"Demon Slayer: Kimetsu no Yaiba", epTitle:"Cruelty", season:1, totalSeasons:4, episode:1, episodes:26, durationSec:1425, year:2019, imageUrl:"https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101922-WBsBl0ClmgYL.jpg"},
+        {malId:52991, seriesId:"GG5H5XQX4", watchId:"G0DUN0271", title:"Frieren: Beyond Journey's End", epTitle:"The Journey's End", season:1, totalSeasons:1, episode:1, episodes:28, durationSec:1440, year:2023, imageUrl:"https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx154587-gHSraOSa0nBG.jpg"},
+        {malId:57334, seriesId:"GG5H5XQ0D", watchId:"G0DUN0271", title:"DAN DA DAN", epTitle:"That's How Love Starts, Ya Know!", season:1, totalSeasons:1, episode:1, episodes:12, durationSec:1430, year:2024, imageUrl:"https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx171018-2ldCj6QyWUOa.jpg"},
+        {malId:44511, seriesId:"GEXH3WKK0", watchId:"GG1U2413M", title:"Chainsaw Man", epTitle:"Dog & Chainsaw", season:1, totalSeasons:1, episode:1, episodes:12, durationSec:1435, year:2022, imageUrl:"https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx127230-FlochcFsyoF4.png"},
+        {malId:52588, seriesId:"GG5H5XQ7D", watchId:"G0DUN0271", title:"Kaiju No. 8", epTitle:"The Man Who Became a Kaiju", season:1, totalSeasons:1, episode:1, episodes:12, durationSec:1415, year:2024, imageUrl:"https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx153288-tD2OmKy5ceab.jpg"},
+        {malId:41467, seriesId:"G63VGG2NY", watchId:"G62P00736", title:"BLEACH: Thousand-Year Blood War", epTitle:"The Blood Warfare", season:1, totalSeasons:3, episode:1, episodes:13, durationSec:1450, year:2022, imageUrl:"https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx116674-p3zK4PUX2Aag.jpg"},
         {malId:16498, seriesId:"GR751KNZY", watchId:"G6752702Y", title:"Attack on Titan", epTitle:"To You, in 2000 Years", season:1, totalSeasons:4, episode:1, episodes:25, durationSec:1435, year:2013, imageUrl:"https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx16498-C6FPmWm59CyP.jpg"},
-        {malId:140960, seriesId:"G4PH0WXVJ", watchId:"G3KHEV0NW", title:"SPY x FAMILY", epTitle:"Operation Strix", season:1, totalSeasons:2, episode:1, episodes:25, durationSec:1420, year:2022, imageUrl:"https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx140960-vN39AmOWrVB5.jpg"},
-        {malId:137822, seriesId:"G4PH0WEKE", watchId:"G3KHEV0NW", title:"BLUE LOCK", epTitle:"Dream", season:1, totalSeasons:2, episode:1, episodes:24, durationSec:1430, year:2022, imageUrl:"https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx137822-4dVWMSHLpGf8.jpg"}
+        {malId:50265, seriesId:"G4PH0WXVJ", watchId:"G3KHEV0NW", title:"SPY x FAMILY", epTitle:"Operation Strix", season:1, totalSeasons:2, episode:1, episodes:25, durationSec:1420, year:2022, imageUrl:"https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx140960-vN39AmOWrVB5.jpg"},
+        {malId:49596, seriesId:"G4PH0WEKE", watchId:"G3KHEV0NW", title:"BLUE LOCK", epTitle:"Dream", season:1, totalSeasons:2, episode:1, episodes:24, durationSec:1430, year:2022, imageUrl:"https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx137822-4dVWMSHLpGf8.jpg"}
     ];
     const crState = {
         startedAt: 0,
@@ -6397,14 +6420,13 @@
         timer: undefined,
         tickTimer: undefined
     };
-    // Seed CR_PRESET_EPISODES into crState.episodesCache immediately
     Object.keys(CR_PRESET_EPISODES).forEach(k => {
         crState.episodesCache[k] = CR_PRESET_EPISODES[k].map((title, i) => ({
             ep: i + 1,
             season: 1,
             title,
             watchId: "G9DUE587X",
-            durationSec: 1380
+            durationSec: 1420
         }));
     });
     function crUiNotify() {
@@ -6420,7 +6442,7 @@
         return new Promise(resolve => {
             let done = false;
             const finish = val => { if (!done) { done = true; resolve(val); } };
-            const tmr = setTimeout(() => finish(null), timeoutMs || 4500);
+            const tmr = setTimeout(() => finish(null), timeoutMs || 6500);
             try {
                 const X = global.XMLHttpRequest;
                 if (X) {
@@ -6462,7 +6484,7 @@
                 "Accept": "application/json"
             },
             "grant_type=client_id",
-            4000
+            6000
         );
         if (j && typeof j.access_token === "string" && j.access_token) {
             crState.token = j.access_token;
@@ -6647,130 +6669,176 @@
         crState.endAt = crState.startedAt + crDurationMs();
         crPresenceSync();
     }
-    function crCacheKey() {
-        const malId = Number(settings.crMalId) || 0;
-        const seriesId = String(settings.crSeriesId || "").trim();
-        const title = String(settings.crTitle || "").trim();
-        return String(malId || seriesId || title);
-    }
     function crCurrentEpisodeList() {
+        const s = Math.max(1, Number(settings.crSeason) || 1);
         const malKey = String(Number(settings.crMalId) || "");
-        const seriesKey = String(settings.crSeriesId || "").trim();
-        const titleKey = String(settings.crTitle || "").trim();
-        const list = crState.episodesCache[malKey] || crState.episodesCache[seriesKey] || crState.episodesCache[titleKey] || [];
+        const seriesKey = String(settings.crSeriesId || "").trim() + ":S" + s;
+        const titleKey = String(settings.crTitle || "").trim() + ":S" + s;
+        const list = (s === 1 && crState.episodesCache[malKey]) || crState.episodesCache[seriesKey] || crState.episodesCache[titleKey] || crState.episodesCache[malKey] || [];
         return Array.isArray(list) ? list : [];
     }
-    // Fetches complete, ordered episode list (1..maxEps) from Crunchyroll Direct + AniList streamingEpisodes + Kitsu/Jikan Episodes API
-    async function crFetchFullEpisodeList(malId, seriesId, seriesTitle, maxEpsHint) {
-        const mKey = malId ? String(malId) : "";
-        const sKey = seriesId ? String(seriesId) : "";
-        const tKey = seriesTitle ? String(seriesTitle) : "";
+    function crIsGenericTitle(t) {
+        return !t || /^Episode\s*\d+$/i.test(String(t).trim());
+    }
+    // Authoritative TV Episode Fetcher:
+    // Priority 1: Jikan MAL Episodes API (/v4/anime/{malId}/episodes) -> 100% pure TV broadcast episodes 1..100, zero OVAs
+    // Priority 2: Kitsu TV Episodes API (page[offset]=0 & 20) -> pure TV episode titles
+    // Priority 3: AniList streamingEpisodes ONLY matching /^Episode\s*(\d+)\s*[-:]\s*(.+)$/i (never idx+1, never OVAs!)
+    // Priority 4: Crunchyroll Direct API for exact duration_ms & watchId
+    async function crFetchFullEpisodeList(malId, seriesId, seriesTitle, maxEpsHint, seasonNum) {
+        const sNum = Math.max(1, Number(seasonNum || settings.crSeason) || 1);
+        const mKey = (malId && sNum === 1) ? String(malId) : "";
+        const sKey = seriesId ? (String(seriesId) + ":S" + sNum) : "";
+        const tKey = seriesTitle ? (String(seriesTitle) + ":S" + sNum) : "";
         const existing = (mKey && crState.episodesCache[mKey]) || (sKey && crState.episodesCache[sKey]) || (tKey && crState.episodesCache[tKey]);
-        if (Array.isArray(existing) && existing.length >= Math.min(12, maxEpsHint || 12)) return existing;
+        const hasRealTitles = Array.isArray(existing) && existing.length >= Math.min(10, maxEpsHint || 10) && existing.filter(x => x && !crIsGenericTitle(x.title)).length >= Math.min(5, existing.length);
+        if (hasRealTitles) return existing;
+
         crState.loadingEps = true;
         crUiNotify();
         const byEp = new Map();
-        const qTitle = String(seriesTitle || "").trim();
+        const baseTitle = String(seriesTitle || "").replace(/\s*Season\s*\d+.*$/i, "").trim();
+        const queryTitle = sNum > 1 ? (baseTitle + " Season " + sNum) : String(seriesTitle || "").trim();
+        let resolvedMalId = (sNum === 1 && Number(malId)) ? Number(malId) : 0;
+        let detectedMaxEps = Number(maxEpsHint) || Number(settings.crTotalEpisodes) || 12;
 
-        // 1. Query Crunchyroll Direct episode search + AniList GraphQL streamingEpisodes + Kitsu/Jikan in parallel
-        const tasks = [];
-
-        // Task A: Crunchyroll Direct API
-        tasks.push((async () => {
-            try {
-                const token = await crGetDirectToken();
-                if (!token || !qTitle) return;
-                const url = "https://www.crunchyroll.com/content/v2/discover/search?q=" + encodeURIComponent(qTitle) + "&n=50&type=episode&locale=en-US";
-                const res = await crHttpRaw(url, "GET", {"Authorization": "Bearer " + token, "Accept": "application/json"}, null, 4500);
-                const buckets = res && Array.isArray(res.data) ? res.data : [];
-                const epBucket = buckets.find(b => b && b.type === "episode") || buckets[0];
-                const rawItems = epBucket && Array.isArray(epBucket.items) ? epBucket.items : [];
-                rawItems.forEach(it => {
-                    const meta = it && it.episode_metadata;
-                    if (!meta) return;
-                    if (seriesId && meta.series_id && meta.series_id !== seriesId) return;
-                    const epNum = Number(meta.episode_number || meta.sequence_number) || 0;
-                    if (epNum < 1 || epNum > 2000) return;
-                    const durSec = meta.duration_ms ? Math.max(60, Math.round(Number(meta.duration_ms) / 1000)) : 0;
-                    const prev = byEp.get(epNum) || {};
-                    byEp.set(epNum, {
-                        ep: epNum,
-                        season: Number(meta.season_number) > 0 && Number(meta.season_number) < 20 ? Number(meta.season_number) : (prev.season || 1),
-                        title: String(it.title || prev.title || ("Episode " + epNum)).trim(),
-                        watchId: String(it.id || prev.watchId || "G9DUE587X"),
-                        durationSec: durSec || prev.durationSec || 1380
-                    });
-                });
-            } catch (_) {}
-        })());
-
-        // Task B: AniList GraphQL streamingEpisodes (has full ordered Crunchyroll episode titles & URLs!)
-        tasks.push((async () => {
-            try {
-                if (!qTitle) return;
-                const gql = "query ($s: String) { Media(search: $s, type: ANIME) { id idMal episodes duration streamingEpisodes { title url } } }";
-                const res = await crHttpRaw("https://graphql.anilist.co", "POST", {"Content-Type": "application/json", "Accept": "application/json"}, JSON.stringify({query: gql, variables: {s: qTitle}}), 4000);
+        // Step 1: Query AniList first if we need the season's exact malId, episode count, and strict "Episode X - Title" streamingEpisodes
+        try {
+            if (queryTitle) {
+                const gql = "query ($s: String) { Media(search: $s, type: ANIME, format: TV) { id idMal episodes duration streamingEpisodes { title url } } }";
+                const res = await crHttpRaw("https://graphql.anilist.co", "POST", {"Content-Type": "application/json", "Accept": "application/json"}, JSON.stringify({query: gql, variables: {s: queryTitle}}), 5000);
                 const m = res && res.data && res.data.Media;
-                if (!m) return;
-                const sEps = Array.isArray(m.streamingEpisodes) ? m.streamingEpisodes : [];
-                sEps.forEach((se, idx) => {
-                    const raw = String(se && se.title || "").trim();
-                    const numMatch = raw.match(/^Episode\s*(\d+)\s*[-:]\s*(.*)$/i);
-                    const epNum = numMatch ? Number(numMatch[1]) : (idx + 1);
-                    const cleanTitle = (numMatch ? numMatch[2] : raw).trim();
-                    if (!epNum || !cleanTitle) return;
-                    const prev = byEp.get(epNum) || {};
-                    byEp.set(epNum, {
-                        ep: epNum,
-                        season: prev.season || 1,
-                        title: prev.title && !/^Episode\s*\d+$/i.test(prev.title) ? prev.title : cleanTitle,
-                        watchId: prev.watchId || (se && se.url) || "G9DUE587X",
-                        durationSec: prev.durationSec || ((Number(m.duration) || 24) * 60)
+                if (m) {
+                    if (!resolvedMalId && m.idMal) resolvedMalId = Number(m.idMal);
+                    if (m.episodes && m.episodes > 0 && m.episodes <= 200) detectedMaxEps = Number(m.episodes);
+                    const sEps = Array.isArray(m.streamingEpisodes) ? m.streamingEpisodes : [];
+                    sEps.forEach(se => {
+                        const raw = String(se && se.title || "").trim();
+                        // STRICT match: MUST start with "Episode <number> - <Title>" (ignores OVAs like "HAIKYU!! LAND VS. AIR")
+                        const numMatch = raw.match(/^Episode\s*(\d+)\s*[-:]\s*(.+)$/i);
+                        if (!numMatch) return;
+                        const epNum = Number(numMatch[1]);
+                        const cleanTitle = numMatch[2].trim();
+                        if (!epNum || !cleanTitle) return;
+                        byEp.set(epNum, {
+                            ep: epNum,
+                            season: sNum,
+                            title: cleanTitle,
+                            watchId: (se && se.url) || "G9DUE587X",
+                            durationSec: (Number(m.duration) || 24) * 60
+                        });
                     });
-                });
-            } catch (_) {}
-        })());
+                }
+            }
+        } catch (_) {}
 
-        // Task C: Kitsu Anime Episodes API (fast CDN, has every episode title for Serial Experiments Lain, Sonny Boy, Apothecary Diaries, etc.)
-        tasks.push((async () => {
-            try {
-                if (!qTitle) return;
-                const kSearch = await crHttpRaw("https://kitsu.io/api/edge/anime?filter[text]=" + encodeURIComponent(qTitle) + "&page[limit]=1", "GET", {"Accept": "application/vnd.api+json"}, null, 4000);
-                const kAnime = kSearch && Array.isArray(kSearch.data) && kSearch.data[0];
-                if (!kAnime || !kAnime.id) return;
-                const kEps = await crHttpRaw("https://kitsu.io/api/edge/anime/" + kAnime.id + "/episodes?page[limit]=20&sort=number", "GET", {"Accept": "application/vnd.api+json"}, null, 4000);
-                const kList = kEps && Array.isArray(kEps.data) ? kEps.data : [];
-                kList.forEach(ke => {
-                    const attr = (ke && ke.attributes) || {};
-                    const epNum = Number(attr.number) || 0;
-                    if (epNum < 1) return;
-                    const tObj = attr.titles || {};
-                    const epTitle = String(attr.canonicalTitle || tObj.en_us || tObj.en || tObj.en_jp || "").trim();
-                    if (!epTitle) return;
-                    const prev = byEp.get(epNum) || {};
-                    byEp.set(epNum, {
-                        ep: epNum,
-                        season: prev.season || Number(attr.seasonNumber) || 1,
-                        title: prev.title && !/^Episode\s*\d+$/i.test(prev.title) ? prev.title : epTitle,
-                        watchId: prev.watchId || "G9DUE587X",
-                        durationSec: prev.durationSec || (Number(attr.length) ? Number(attr.length) * 60 : 1380)
+        // Step 2: Run Jikan MAL Episodes API + Kitsu TV Episodes API + Crunchyroll Direct duration/watchId in parallel
+        await Promise.all([
+            // Authoritative Source A: Jikan MAL Episodes (/v4/anime/{malId}/episodes returns up to 100 pure TV episodes!)
+            (async () => {
+                try {
+                    if (!resolvedMalId && queryTitle) {
+                        const jSearch = await crHttpRaw("https://api.jikan.moe/v4/anime?q=" + encodeURIComponent(queryTitle) + "&type=tv&limit=1", "GET", {"Accept": "application/json"}, null, 5000);
+                        const jFirst = jSearch && Array.isArray(jSearch.data) && jSearch.data[0];
+                        if (jFirst && jFirst.mal_id) {
+                            resolvedMalId = Number(jFirst.mal_id);
+                            if (jFirst.episodes && jFirst.episodes > 0 && jFirst.episodes <= 200) detectedMaxEps = Number(jFirst.episodes);
+                        }
+                    }
+                    if (!resolvedMalId) return;
+                    const jEps = await crHttpRaw("https://api.jikan.moe/v4/anime/" + resolvedMalId + "/episodes?page=1", "GET", {"Accept": "application/json"}, null, 5500);
+                    const list = jEps && Array.isArray(jEps.data) ? jEps.data : [];
+                    list.forEach(je => {
+                        const epNum = Number(je && je.mal_id) || 0;
+                        const epTitle = String((je && (je.title || je.title_romanji)) || "").trim();
+                        if (epNum < 1 || !epTitle) return;
+                        const prev = byEp.get(epNum) || {};
+                        byEp.set(epNum, {
+                            ep: epNum,
+                            season: sNum,
+                            title: epTitle,
+                            watchId: prev.watchId || "G9DUE587X",
+                            durationSec: prev.durationSec || 1420
+                        });
                     });
-                });
-            } catch (_) {}
-        })());
+                } catch (_) {}
+            })(),
+            // Authoritative Source B: Kitsu TV Episodes (fetches pages 1..40, filters subtype === "TV")
+            (async () => {
+                try {
+                    if (!queryTitle) return;
+                    const kSearch = await crHttpRaw("https://kitsu.io/api/edge/anime?filter[text]=" + encodeURIComponent(queryTitle) + "&page[limit]=4", "GET", {"Accept": "application/vnd.api+json"}, null, 5000);
+                    const kData = kSearch && Array.isArray(kSearch.data) ? kSearch.data : [];
+                    const kAnime = kData.find(x => x && x.attributes && x.attributes.subtype === "TV") || kData[0];
+                    if (!kAnime || !kAnime.id) return;
+                    const [kPage1, kPage2] = await Promise.all([
+                        crHttpRaw("https://kitsu.io/api/edge/anime/" + kAnime.id + "/episodes?page[limit]=20&page[offset]=0&sort=number", "GET", {"Accept": "application/vnd.api+json"}, null, 5000),
+                        detectedMaxEps > 20 ? crHttpRaw("https://kitsu.io/api/edge/anime/" + kAnime.id + "/episodes?page[limit]=20&page[offset]=20&sort=number", "GET", {"Accept": "application/vnd.api+json"}, null, 5000) : Promise.resolve(null)
+                    ]);
+                    const kList = []
+                        .concat((kPage1 && Array.isArray(kPage1.data)) ? kPage1.data : [])
+                        .concat((kPage2 && Array.isArray(kPage2.data)) ? kPage2.data : []);
+                    kList.forEach(ke => {
+                        const attr = (ke && ke.attributes) || {};
+                        const epNum = Number(attr.number) || 0;
+                        if (epNum < 1) return;
+                        const tObj = attr.titles || {};
+                        const epTitle = String(tObj.en_us || tObj.en || attr.canonicalTitle || tObj.en_jp || "").trim();
+                        if (!epTitle || crIsGenericTitle(epTitle)) return;
+                        const prev = byEp.get(epNum) || {};
+                        byEp.set(epNum, {
+                            ep: epNum,
+                            season: sNum,
+                            title: (!crIsGenericTitle(prev.title) ? prev.title : epTitle),
+                            watchId: prev.watchId || "G9DUE587X",
+                            durationSec: prev.durationSec || (Number(attr.length) ? Number(attr.length) * 60 : 1420)
+                        });
+                    });
+                } catch (_) {}
+            })(),
+            // Source C: Crunchyroll Direct API (ONLY enriches watchId & exact duration_ms when season_number === sNum; never overwrites a real title with an OVA!)
+            (async () => {
+                try {
+                    const token = await crGetDirectToken();
+                    if (!token || !baseTitle) return;
+                    const url = "https://www.crunchyroll.com/content/v2/discover/search?q=" + encodeURIComponent(baseTitle) + "&n=40&type=episode&locale=en-US";
+                    const res = await crHttpRaw(url, "GET", {"Authorization": "Bearer " + token, "Accept": "application/json"}, null, 5500);
+                    const buckets = res && Array.isArray(res.data) ? res.data : [];
+                    const epBucket = buckets.find(b => b && b.type === "episode") || buckets[0];
+                    const rawItems = epBucket && Array.isArray(epBucket.items) ? epBucket.items : [];
+                    rawItems.forEach(it => {
+                        const meta = it && it.episode_metadata;
+                        if (!meta) return;
+                        if (seriesId && meta.series_id && meta.series_id !== seriesId) return;
+                        if (Number(meta.season_number) !== sNum) return;
+                        const epNum = Number(meta.episode_number) || 0;
+                        if (epNum < 1 || epNum > 200) return;
+                        const durSec = meta.duration_ms ? Math.max(60, Math.round(Number(meta.duration_ms) / 1000)) : 0;
+                        const prev = byEp.get(epNum) || {};
+                        const crTitle = String(it.title || "").trim();
+                        byEp.set(epNum, {
+                            ep: epNum,
+                            season: sNum,
+                            title: (!crIsGenericTitle(prev.title) ? prev.title : (crTitle || ("Episode " + epNum))),
+                            watchId: String(it.id || prev.watchId || "G9DUE587X"),
+                            durationSec: durSec || prev.durationSec || 1420
+                        });
+                    });
+                } catch (_) {}
+            })()
+        ]);
 
-        await Promise.all(tasks);
-
-        const maxEp = Math.max(1, Math.min(200, Number(maxEpsHint) || Number(settings.crTotalEpisodes) || byEp.size || 12));
+        const maxEp = Math.max(1, Math.min(200, detectedMaxEps));
+        if (maxEp !== Number(settings.crTotalEpisodes)) crSet("crTotalEpisodes", maxEp, false);
         const finalList = [];
         for (let i = 1; i <= maxEp; i++) {
             const hit = byEp.get(i);
             finalList.push(hit || {
                 ep: i,
-                season: Number(settings.crSeason) || 1,
+                season: sNum,
                 title: "Episode " + i,
                 watchId: String(settings.crWatchId || "G9DUE587X"),
-                durationSec: Number(settings.crDurationSec) || 1380
+                durationSec: Number(settings.crDurationSec) || 1420
             });
         }
         if (mKey) crState.episodesCache[mKey] = finalList;
@@ -6780,13 +6848,30 @@
         crUiNotify();
         return finalList;
     }
+    async function crChangeSeason(newSeason) {
+        const sNum = Math.max(1, Number(newSeason) || 1);
+        crSet("crSeason", sNum, false);
+        crSet("crEpisode", 1, false);
+        const list = await crFetchFullEpisodeList(sNum === 1 ? settings.crMalId : 0, settings.crSeriesId, settings.crTitle, settings.crTotalEpisodes, sNum);
+        const ep1 = list && (list.find(x => x && x.ep === 1) || list[0]);
+        if (ep1) {
+            crSet("crEpisodeTitle", ep1.title || "Episode 1", false);
+            if (ep1.watchId) crSet("crWatchId", ep1.watchId, false);
+            if (ep1.durationSec) {
+                crSet("crDurationSec", ep1.durationSec, false);
+                crSet("crDurationMin", Math.max(1, Math.round(ep1.durationSec / 60)), false);
+            }
+        }
+        crRestartTimer();
+    }
     async function crSetEpisodeNumber(epNum, restart) {
         const maxEp = crMaxEpisodes();
         const ep = Math.max(1, Math.min(maxEp, Number(epNum) || 1));
         crSet("crEpisode", ep, false);
         let list = crCurrentEpisodeList();
-        if (!list.length || list.length < ep) {
-            list = await crFetchFullEpisodeList(settings.crMalId, settings.crSeriesId, settings.crTitle, maxEp);
+        const cachedItem = list.find(x => x && x.ep === ep) || list[ep - 1];
+        if (!list.length || list.length < ep || !cachedItem || crIsGenericTitle(cachedItem.title)) {
+            list = await crFetchFullEpisodeList(settings.crMalId, settings.crSeriesId, settings.crTitle, maxEp, settings.crSeason);
         }
         const found = list.find(x => x && x.ep === ep) || list[ep - 1];
         if (found) {
@@ -6802,7 +6887,6 @@
         if (restart) crRestartTimer();
         else crPresenceSync();
     }
-    // Parallel Search: Crunchyroll Direct API + AniList GraphQL so ALL anime (including Serial Experiments Lain, Sonny Boy, etc.) appear!
     async function crSearchAnime(query) {
         const q = String(query || "").trim();
         const qLow = q.toLowerCase();
@@ -6825,7 +6909,7 @@
                     const token = await crGetDirectToken();
                     if (!token) return [];
                     const url = "https://www.crunchyroll.com/content/v2/discover/search?q=" + encodeURIComponent(q) + "&n=10&type=series,episode&locale=en-US";
-                    const res = await crHttpRaw(url, "GET", {"Authorization": "Bearer " + token, "Accept": "application/json"}, null, 4500);
+                    const res = await crHttpRaw(url, "GET", {"Authorization": "Bearer " + token, "Accept": "application/json"}, null, 5500);
                     const buckets = res && Array.isArray(res.data) ? res.data : [];
                     const seriesBucket = buckets.find(b => b && b.type === "series");
                     const epBucket = buckets.find(b => b && b.type === "episode");
@@ -6836,14 +6920,13 @@
                         const sTitle = String(sItem.title || "Anime").trim();
                         const sMeta = sItem.series_metadata || {};
                         const poster = crPickTallPoster(sItem.images);
-                        const matchingEps = epItems.filter(e => e && e.episode_metadata && e.episode_metadata.series_id === sId);
-                        const ep1 = matchingEps.find(e => Number(e.episode_metadata.episode_number) === 1) || matchingEps[0];
+                        const matchingEps = epItems.filter(e => e && e.episode_metadata && e.episode_metadata.series_id === sId && Number(e.episode_metadata.season_number) === 1);
+                        const ep1 = matchingEps.find(e => Number(e.episode_metadata.episode_number) === 1);
                         const epMeta = (ep1 && ep1.episode_metadata) || {};
                         const durSec = epMeta.duration_ms ? Math.max(60, Math.round(Number(epMeta.duration_ms) / 1000)) : 1420;
-                        // Avoid inflated multi-dub episode counts (e.g. 58 when 1 cour/season is 12 or 24)
                         const rawEpCount = Number(sMeta.episode_count) || 12;
                         const sCount = Math.max(1, Math.min(10, Number(sMeta.season_count) || 1));
-                        const logicalEps = (rawEpCount > 26 && sCount > 1 && rawEpCount <= 100) ? 24 : rawEpCount;
+                        const logicalEps = (rawEpCount > 26 && sCount > 1 && rawEpCount <= 120) ? 24 : rawEpCount;
                         return {
                             malId: 0,
                             seriesId: sId,
@@ -6861,11 +6944,11 @@
                     });
                 } catch (_) { return []; }
             })(),
-            // Source 2: AniList GraphQL (covers 100% of all anime ever made: Serial Experiments Lain, Sonny Boy, etc.)
+            // Source 2: AniList GraphQL (strictly parses "Episode X - Title", never uses idx+1!)
             (async () => {
                 try {
                     const gql = "query ($s: String) { Page(perPage: 10) { media(search: $s, type: ANIME, sort: SEARCH_MATCH) { id idMal title { english romaji } episodes duration seasonYear coverImage { extraLarge large } externalLinks { site url } streamingEpisodes { title url } } } }";
-                    const res = await crHttpRaw("https://graphql.anilist.co", "POST", {"Content-Type": "application/json", "Accept": "application/json"}, JSON.stringify({query: gql, variables: {s: q}}), 4000);
+                    const res = await crHttpRaw("https://graphql.anilist.co", "POST", {"Content-Type": "application/json", "Accept": "application/json"}, JSON.stringify({query: gql, variables: {s: q}}), 5000);
                     const media = res && res.data && res.data.Page && Array.isArray(res.data.Page.media) ? res.data.Page.media : [];
                     return media.map(m => {
                         const t = String((m.title && (m.title.english || m.title.romaji)) || "Anime").trim();
@@ -6876,24 +6959,33 @@
                         const sEps = Array.isArray(m.streamingEpisodes) ? m.streamingEpisodes : [];
                         const idKey = Number(m.idMal || m.id) || 0;
                         const durSec = Math.max(60, (Number(m.duration) || 24) * 60);
-                        if (idKey && sEps.length) {
-                            crState.episodesCache[String(idKey)] = sEps.map((se, idx) => {
-                                const raw = String(se && se.title || "").replace(/^Episode\s*\d+\s*[-:]\s*/i, "").trim();
-                                return {ep: idx + 1, season: seasonGuess, title: raw || ("Episode " + (idx + 1)), watchId: (se && se.url) || "G9DUE587X", durationSec: durSec};
-                            });
-                        }
+                        const parsedEps = [];
+                        sEps.forEach(se => {
+                            const raw = String(se && se.title || "").trim();
+                            const numMatch = raw.match(/^Episode\s*(\d+)\s*[-:]\s*(.+)$/i);
+                            if (numMatch) {
+                                parsedEps.push({
+                                    ep: Number(numMatch[1]),
+                                    season: seasonGuess,
+                                    title: numMatch[2].trim(),
+                                    watchId: (se && se.url) || "G9DUE587X",
+                                    durationSec: durSec
+                                });
+                            }
+                        });
                         const presetEps = CR_PRESET_EPISODES[String(idKey)];
-                        const firstEpTitle = (presetEps && presetEps[0]) || (sEps[0] && String(sEps[0].title || "").replace(/^Episode\s*\d+\s*[-:]\s*/i, "").trim()) || "Episode 1";
+                        const firstEpObj = parsedEps.find(x => x.ep === 1);
+                        const firstEpTitle = (presetEps && presetEps[0]) || (firstEpObj && firstEpObj.title) || "Episode 1";
                         return {
                             malId: idKey,
                             seriesId: (crLink && crLink.url) || "G3KHEVDJ7",
-                            watchId: (sEps[0] && sEps[0].url) || "G9DUE587X",
+                            watchId: (firstEpObj && firstEpObj.watchId) || "G9DUE587X",
                             title: t,
                             epTitle: firstEpTitle,
                             season: seasonGuess,
                             totalSeasons: Math.max(1, seasonGuess),
                             episode: 1,
-                            episodes: Number(m.episodes) || sEps.length || 12,
+                            episodes: Number(m.episodes) || parsedEps.length || 12,
                             durationSec: durSec,
                             imageUrl: img,
                             year: m.seasonYear || ""
@@ -6903,7 +6995,6 @@
             })()
         ]);
 
-        // Merge Crunchyroll Direct + AniList results cleanly (enrich Crunchyroll results with AniList's exact per-season episode count & malId)
         const merged = [];
         const seenTitles = new Set();
         const aniByTitle = new Map();
@@ -6916,7 +7007,7 @@
             const aniMatch = aniByTitle.get(key) || aniResults.find(a => a.title.toLowerCase().includes(key) || key.includes(a.title.toLowerCase()));
             if (aniMatch) {
                 cr.malId = aniMatch.malId || cr.malId;
-                if (aniMatch.episodes && aniMatch.episodes <= 50) cr.episodes = aniMatch.episodes;
+                if (aniMatch.episodes && aniMatch.episodes <= 60) cr.episodes = aniMatch.episodes;
                 if ((!cr.epTitle || cr.epTitle === "Episode 1") && aniMatch.epTitle) cr.epTitle = aniMatch.epTitle;
             }
             merged.push(cr);
@@ -6945,24 +7036,24 @@
         crState.lastImageUrl = "";
         const durSec = Number(item.durationSec) || ((Number(item.durationMin) || 24) * 60);
         const maxEps = Math.max(1, Number(item.episodes) || 12);
+        const sNum = Math.max(1, Number(item.season || item.seasonGuess) || 1);
         crSet("crMalId", Number(item.malId) || 0, false);
         crSet("crTitle", String(item.title || "Anime"), false);
         crSet("crTotalEpisodes", maxEps, false);
-        crSet("crTotalSeasons", Math.max(1, Number(item.totalSeasons || item.season) || 1), false);
+        crSet("crTotalSeasons", Math.max(1, Number(item.totalSeasons || sNum) || 1), false);
         crSet("crDurationSec", durSec, false);
         crSet("crDurationMin", Math.max(1, Math.round(durSec / 60)), false);
         crSet("crImageUrl", String(item.imageUrl || ""), false);
-        crSet("crSeason", Math.max(1, Number(item.season || item.seasonGuess) || 1), false);
+        crSet("crSeason", sNum, false);
         crSet("crEpisode", 1, false);
         crSet("crEpisodeTitle", String(item.epTitle || "Episode 1"), false);
         if (item.seriesId) crSet("crSeriesId", String(item.seriesId), false);
         if (item.watchId) crSet("crWatchId", String(item.watchId), false);
         crSet("crunchyrollRpc", true, false);
         crRestartTimer();
-        // Fetch complete ordered episode list (1..maxEps) in background so the Episode Selector has every real title!
-        const fullList = await crFetchFullEpisodeList(item.malId, item.seriesId, item.title, maxEps);
+        const fullList = await crFetchFullEpisodeList(item.malId, item.seriesId, item.title, maxEps, sNum);
         const ep1 = fullList && (fullList.find(x => x && x.ep === 1) || fullList[0]);
-        if (ep1 && ep1.title && ep1.title !== "Episode 1" && Number(settings.crEpisode) === 1) {
+        if (ep1 && !crIsGenericTitle(ep1.title) && Number(settings.crEpisode) === 1) {
             crSet("crEpisodeTitle", ep1.title, false);
             if (ep1.watchId) crSet("crWatchId", ep1.watchId, false);
             if (ep1.durationSec) {
@@ -7810,7 +7901,7 @@
                         false, false, rowIcon(9514, "GameControllerIcon")),
                     pickingAnime ? el(RN.View, {key:"crPicker", style:[s.card, {gap:10}]},
                         inputWithButton(ui, "crSearchInput",
-                            {value:animeQuery, placeholder:tr("Search any anime (e.g. Lain, Sonny Boy, Solo Leveling)"), autoCorrect:false, editable:true, returnKeyType:"search", onSubmitEditing:() => crSearchAnime(animeQuery)},
+                            {value:animeQuery, placeholder:tr("Search any anime (e.g. Lain, Sonny Boy, Haikyu)"), autoCorrect:false, editable:true, returnKeyType:"search", onSubmitEditing:() => crSearchAnime(animeQuery)},
                             text => {
                                 const val = String(text && text.nativeEvent ? text.nativeEvent.text : (text || ""));
                                 setAnimeQuery(val);
@@ -7834,7 +7925,7 @@
                             haptic("SELECTION"); animateLayout();
                             const next = !pickingCrEp;
                             setPickingCrEp(next);
-                            if (next) crFetchFullEpisodeList(settings.crMalId, settings.crSeriesId, settings.crTitle, maxEps);
+                            if (next) crFetchFullEpisodeList(settings.crMalId, settings.crSeriesId, settings.crTitle, maxEps, curSeason);
                         },
                         false, false, rowIcon(11630, "RefreshIcon")) : null,
                     crOn && pickingCrEp ? el(RN.View, {key:"crEpPickerBox", style:[s.card, {gap:10}]},
@@ -7843,11 +7934,11 @@
                             key: "crSeasonSeg",
                             value: curSeason,
                             disabled: false,
-                            onChange: val => { haptic("SELECTION"); crSet("crSeason", Number(val) || 1); },
+                            onChange: val => { haptic("SELECTION"); crChangeSeason(Number(val) || 1); },
                             items: seasonItems
                         }),
                         el(RN.Text, {style:{color:"#b5bac1", fontSize:12, fontWeight:"600", marginTop:4}},
-                            crState.loadingEps ? "Loading episode titles..." : ("Select Episode (1 – " + maxEps + ")")),
+                            crState.loadingEps ? "Loading official episode titles..." : ("Select Episode (1 – " + maxEps + ")")),
                         episodeRows) : null,
                     crOn && nextEpNum ? actionRow(ui, "crNextEp",
                         "Next: E" + nextEpNum + " — " + nextEpTitle,
