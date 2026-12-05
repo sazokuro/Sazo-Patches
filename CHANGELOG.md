@@ -1,3 +1,9 @@
+## [1.21.9](https://github.com/sazokuro/Sazo-Patches/compare/v1.21.8...v1.21.9) (2026-12-05)
+
+### 🐛 Bug Fixes
+
+* **Discord - Crunchyroll RPC:** Fixed cover artwork by resolving official Crunchyroll poster_tall images via CMS objects across all regions
+
 ## [1.21.8](https://github.com/sazokuro/Sazo-Patches/compare/v1.21.7...v1.21.8) (2026-12-05)
 
 ### 🐛 Bug Fixes
