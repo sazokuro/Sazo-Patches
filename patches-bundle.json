@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-05T13:30:00",
-  "description": "## [1.21.5](https://github.com/sazokuro/Sazo-Patches/compare/v1.21.4...v1.21.5) (2026-12-05)\n\n### 🐛 Bug Fixes\n\n* **Discord - Crunchyroll RPC:** Fixed vertical poster ratio, Crunchyroll header icon, episode badge regex, Watch buttons, and live Gateway presence broadcasting\n",
-  "download_url": "https://github.com/sazokuro/Sazo-Patches/releases/download/v1.21.5/patches-1.21.5.mpp",
-  "page_url": "https://github.com/sazokuro/Sazo-Patches/releases/tag/v1.21.5",
+  "created_at": "2026-12-05T14:00:00",
+  "description": "## [1.21.6](https://github.com/sazokuro/Sazo-Patches/compare/v1.21.5...v1.21.6) (2026-12-05)\n\n### 🐛 Bug Fixes\n\n* **Discord - Crunchyroll RPC:** Fixed scroll episode badge formatting, added direct Crunchyroll API fetching with exact durations, and synced Activity tab\n",
+  "download_url": "https://github.com/sazokuro/Sazo-Patches/releases/download/v1.21.6/patches-1.21.6.mpp",
+  "page_url": "https://github.com/sazokuro/Sazo-Patches/releases/tag/v1.21.6",
   "signature_download_url": "",
-  "version": "1.21.5"
+  "version": "1.21.6"
 }

@@ -1,3 +1,9 @@
+## [1.21.6](https://github.com/sazokuro/Sazo-Patches/compare/v1.21.5...v1.21.6) (2026-12-05)
+
+### 🐛 Bug Fixes
+
+* **Discord - Crunchyroll RPC:** Fixed scroll episode badge formatting, added direct Crunchyroll API fetching with exact durations, and synced Activity tab
+
 ## [1.21.5](https://github.com/sazokuro/Sazo-Patches/compare/v1.21.4...v1.21.5) (2026-12-05)
 
 ### 🐛 Bug Fixes
