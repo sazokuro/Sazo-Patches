@@ -77,7 +77,7 @@
     if (features.experiments) selectModules([584, 1392, 1403]);
     if (features.hideAnything) selectModules([14015, 15735, 15736, 9419, 10331, 16133, 16225, 12892, 12897, 12901, 12908, 12909, 13780, 14204, 15590, 17157, 15046, 8805, 9052, 10858, 12942, 14988, 14994, 14925, 14998, 11678, 11679, 14197, 10939, 7158, 14182, 14101, 17156, 17263, 13151, 12000, 10838, 17949, 16773, 17265, 17881, 17869, 11164, 9978, 13759, 12696, 10650, 13769, 8494, 9873]);
     if (features.voiceOptions) { targetModules[584] = 1; targetModules[11372] = 1; targetModules[6145] = 1; }
-    const revision = "1.21.2";
+    const revision = "1.21.3";
     // The Discord build these patches are pinned to (DiscordPatches.kt compatibleWith); shown on the About page.
     const DISCORD_VERSION = "351.11";
     // Module 120 owns setUpDefaltReactNativeEnvironment in this exact asset.
@@ -90,7 +90,7 @@
         noTyping: false, quickDelete: false, noDelete: false, noDeleteSave: false, noDeleteLimit: 0, noDeleteEdits: true, noDeleteColor: "default", noDeleteBrightness: 50, noDeleteLogDeleted: true, noDeleteLogEdits: true, noDeleteLogOwn: false, noDeleteLogBots: false,
         jumpToTop: false, hiddenChannels: false, hiddenChannelsMenu: true, pastelize:false, pastelAll:false, pastelContent:false, platformIndicators:false, piDmHeader:true, piUserList:true, piProfile:true, piHideMobile:true, reviewDB:false, reviewWarning:true, readAll:false, readAllMode:"guilds",
         quests:false, questsVideo:true, questsPlay:true, questsActivity:true, questsEnroll:true,
-        badges:false, badgesGameTime:true, badgesUniqueGames:true, badgesCycleMinutes:15, badgesGamesAtOnce:2, badgesHoldGame:false, badgesTimedStop:false, badgesPlayMinutes:60, badgesPlatform:"desktop", badgesManualGameId:"", badgesManualGameName:"", crunchyrollRpc:false, crMalId:0, crTitle:"Lord of Mysteries", crEpisodeTitle:"Lord of Mysteries Special: The Marked Hunter", crSeason:4, crEpisode:3, crTotalEpisodes:12, crDurationMin:19, crImageUrl:"", crSeriesId:"GEXH3W2EZ", crWatchId:"GE00378391ENUS", crAutoNext:true, systemFont:false, systemFontSource:"phone",
+        badges:false, badgesGameTime:true, badgesUniqueGames:true, badgesCycleMinutes:15, badgesGamesAtOnce:2, badgesHoldGame:false, badgesTimedStop:false, badgesPlayMinutes:60, badgesPlatform:"desktop", badgesManualGameId:"", badgesManualGameName:"", crunchyrollRpc:false, crMalId:0, crTitle:"Lord of Mysteries", crEpisodeTitle:"Lord of Mysteries Special: The Marked Hunter", crSeason:4, crEpisode:3, crTotalEpisodes:12, crDurationMin:19, crImageUrl:"https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx169844-g5d8ce3K3nB4.jpg", crSeriesId:"GEXH3W2EZ", crWatchId:"GE00378391ENUS", crAutoNext:true, systemFont:false, systemFontSource:"phone",
         systemEmoji:false, systemEmojiSource:"phone", gestures:false, gestureOwn:"edit", gestureTripleDelete:true,
         validUser:false, youBarSettings:false, splitMessages:false,
         translate:false, translateTarget:"discord", translateLanguage:"en", translateMode:"auto", translateAsk:"both", translateNote:true, translateOriginal:false, translateSkip:"",
@@ -108,7 +108,7 @@
             noTyping: false, quickDelete: false, noDelete: false, noDeleteSave: false, noDeleteLimit: 0, noDeleteEdits: true, noDeleteColor: "default", noDeleteBrightness: 50, noDeleteLogDeleted: true, noDeleteLogEdits: true, noDeleteLogOwn: false, noDeleteLogBots: false,
             jumpToTop: false, hiddenChannels: false, hiddenChannelsMenu: true, pastelize: false, pastelAll: false, pastelContent: false, platformIndicators: false, piDmHeader: true, piUserList: true, piProfile: true, piHideMobile: true, reviewDB: false, reviewWarning: true, readAll: false, readAllMode: "guilds",
             quests: false, questsVideo: true, questsPlay: true, questsActivity: true, questsEnroll: true,
-            badges: false, badgesGameTime: true, badgesUniqueGames: true, badgesCycleMinutes: 15, badgesGamesAtOnce: 2, badgesHoldGame: false, badgesTimedStop: false, badgesPlayMinutes: 60, badgesPlatform: "desktop", badgesManualGameId: "", badgesManualGameName: "", crunchyrollRpc: false, crMalId: 0, crTitle: "Lord of Mysteries", crEpisodeTitle: "Lord of Mysteries Special: The Marked Hunter", crSeason: 4, crEpisode: 3, crTotalEpisodes: 12, crDurationMin: 19, crImageUrl: "", crSeriesId: "GEXH3W2EZ", crWatchId: "GE00378391ENUS", crAutoNext: true, systemFont: false, systemFontSource: "phone",
+            badges: false, badgesGameTime: true, badgesUniqueGames: true, badgesCycleMinutes: 15, badgesGamesAtOnce: 2, badgesHoldGame: false, badgesTimedStop: false, badgesPlayMinutes: 60, badgesPlatform: "desktop", badgesManualGameId: "", badgesManualGameName: "", crunchyrollRpc: false, crMalId: 0, crTitle: "Lord of Mysteries", crEpisodeTitle: "Lord of Mysteries Special: The Marked Hunter", crSeason: 4, crEpisode: 3, crTotalEpisodes: 12, crDurationMin: 19, crImageUrl: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx169844-g5d8ce3K3nB4.jpg", crSeriesId: "GEXH3W2EZ", crWatchId: "GE00378391ENUS", crAutoNext: true, systemFont: false, systemFontSource: "phone",
             systemEmoji: false, systemEmojiSource: "phone", gestures: false, gestureOwn: "edit", gestureTripleDelete: true,
             validUser: false, youBarSettings: false, splitMessages: false,
             translate: false, translateTarget: "discord", translateLanguage: "en", translateMode: "auto", translateAsk: "both", translateNote: true, translateOriginal: false, translateSkip: "",
@@ -6334,13 +6334,33 @@
     }
 
     const CRUNCHYROLL_APP_ID = "1220030816395890798";
+    const CR_INSTANT_CATALOG = [
+        {malId:169844, title:"Lord of Mysteries", epTitle:"Lord of Mysteries Special: The Marked Hunter", season:4, episode:3, episodes:12, durationMin:19, year:2025, seriesId:"GEXH3W2EZ", watchId:"GE00378391ENUS", imageUrl:"https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx169844-g5d8ce3K3nB4.jpg"},
+        {malId:151807, title:"Solo Leveling", epTitle:"I'm Used to It", season:1, episode:1, episodes:12, durationMin:24, year:2024, seriesId:"GDKHZEJ0K", watchId:"G9DUE587X", imageUrl:"https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx151807-m1gX3iwfIsLu.png"},
+        {malId:176496, title:"Solo Leveling Season 2 -Arise from the Shadow-", epTitle:"You Aren't E-Rank, Are You", season:2, episode:1, episodes:13, durationMin:24, year:2025, seriesId:"GDKHZEJ0K", watchId:"G9DUE587X", imageUrl:"https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx176496-bdI23b3be4R2.jpg"},
+        {malId:21, title:"One Piece", epTitle:"I'm Luffy! The Man Who's Gonna Be King of the Pirates!", season:1, episode:1122, episodes:1122, durationMin:24, year:1999, seriesId:"GRMG8ZQZR", watchId:"GRDQK39GY", imageUrl:"https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21-YCDoj1EkAxFn.jpg"},
+        {malId:113415, title:"Jujutsu Kaisen", epTitle:"Ryomen Sukuna", season:2, episode:1, episodes:24, durationMin:24, year:2020, seriesId:"GRDV0019R", watchId:"G62P00736", imageUrl:"https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx113415-bbBWj4pEFseh.jpg"},
+        {malId:101922, title:"Demon Slayer: Kimetsu no Yaiba", epTitle:"Cruelty", season:4, episode:1, episodes:26, durationMin:24, year:2019, seriesId:"GY5P48XEY", watchId:"G6497Z43Y", imageUrl:"https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101922-WBsBl0ClmgYL.jpg"},
+        {malId:154587, title:"Frieren: Beyond Journey's End", epTitle:"The Journey's End", season:1, episode:1, episodes:28, durationMin:24, year:2023, seriesId:"GG5H5XQX4", watchId:"G0DUN0271", imageUrl:"https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx154587-gHSraOSa0nBG.jpg"},
+        {malId:171018, title:"DAN DA DAN", epTitle:"That's How Love Starts, Ya Know!", season:1, episode:1, episodes:12, durationMin:24, year:2024, seriesId:"GG5H5XQ0D", watchId:"G0DUN0271", imageUrl:"https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx171018-2ldCj6QyWUOa.jpg"},
+        {malId:127230, title:"Chainsaw Man", epTitle:"Dog & Chainsaw", season:1, episode:1, episodes:12, durationMin:24, year:2022, seriesId:"GEXH3WKK0", watchId:"GG1U2413M", imageUrl:"https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx127230-FlochcFsyoF4.png"},
+        {malId:153288, title:"Kaiju No. 8", epTitle:"The Man Who Became a Kaiju", season:1, episode:1, episodes:12, durationMin:24, year:2024, seriesId:"GG5H5XQ7D", watchId:"G0DUN0271", imageUrl:"https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx153288-tD2OmKy5ceab.jpg"},
+        {malId:116674, title:"BLEACH: Thousand-Year Blood War", epTitle:"The Blood Warfare", season:3, episode:1, episodes:13, durationMin:24, year:2022, seriesId:"G63VGG2NY", watchId:"G62P00736", imageUrl:"https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx116674-p3zK4PUX2Aag.jpg"},
+        {malId:16498, title:"Attack on Titan", epTitle:"To You, in 2000 Years", season:4, episode:1, episodes:25, durationMin:24, year:2013, seriesId:"GR751KNZY", watchId:"G6752702Y", imageUrl:"https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx16498-C6FPmWm59CyP.jpg"},
+        {malId:140960, title:"SPY x FAMILY", epTitle:"Operation Strix", season:2, episode:1, episodes:12, durationMin:24, year:2022, seriesId:"G4PH0WXVJ", watchId:"G3KHEV0NW", imageUrl:"https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx140960-vN39AmOWrVB5.jpg"},
+        {malId:137822, title:"BLUE LOCK", epTitle:"Dream", season:2, episode:1, episodes:24, durationMin:24, year:2022, seriesId:"G4PH0WEKE", watchId:"G3KHEV0NW", imageUrl:"https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx137822-4dVWMSHLpGf8.jpg"},
+        {malId:156131, title:"Shangri-La Frontier", epTitle:"What Do You Play Games For?", season:2, episode:1, episodes:25, durationMin:24, year:2023, seriesId:"G79H23Z8P", watchId:"G3KHEV0NW", imageUrl:"https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx156131-3fd0A340c0X4.jpg"},
+        {malId:148109, title:"MASHLE: MAGIC AND MUSCLES", epTitle:"Mash Burnedead and the Body of Gods", season:2, episode:1, episodes:12, durationMin:24, year:2023, seriesId:"GDKHZEP8W", watchId:"G3KHEV0NW", imageUrl:"https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx148109-c3X2vB32E0R5.jpg"},
+        {malId:21459, title:"My Hero Academia", epTitle:"Izuku Midoriya: Origin", season:7, episode:1, episodes:21, durationMin:24, year:2016, seriesId:"G6NQ5DWZ6", watchId:"G3KHEV0NW", imageUrl:"https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21459-DUKLgasrgeNO.jpg"},
+        {malId:11061, title:"Hunter x Hunter", epTitle:"Departure x And x Friends", season:1, episode:1, episodes:148, durationMin:24, year:2011, seriesId:"GY3VKX1MR", watchId:"G3KHEV0NW", imageUrl:"https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx11061-sIpBprNRfzCe.png"}
+    ];
     const crState = {
         startedAt: 0,
         endAt: 0,
         largeAsset: null,
         lastImageUrl: "",
         episodesCache: {},
-        searchResults: [],
+        searchResults: CR_INSTANT_CATALOG,
         searching: false,
         error: "",
         listeners: new Set(),
@@ -6350,27 +6370,39 @@
     function crUiNotify() {
         crState.listeners.forEach(fn => { try { fn(); } catch (_) {} });
     }
-    function crHttpGetJson(url) {
+    function crHttpRequest(url, method, bodyObj, timeoutMs) {
         return new Promise(resolve => {
-            if (typeof global.fetch === "function") {
-                global.fetch(url, {credentials:"omit", headers:{accept:"application/json"}})
-                    .then(r => r && r.ok ? r.json() : null)
-                    .then(j => resolve(j), () => resolve(null));
-                return;
-            }
+            let done = false;
+            const finish = val => { if (!done) { done = true; resolve(val); } };
+            const tmr = setTimeout(() => finish(null), timeoutMs || 4000);
             try {
                 const X = global.XMLHttpRequest;
-                if (!X) { resolve(null); return; }
-                const xhr = new X();
-                xhr.open("GET", url, true);
-                xhr.setRequestHeader("Accept", "application/json");
-                xhr.onload = () => {
-                    try { resolve(xhr.status >= 200 && xhr.status < 300 ? JSON.parse(xhr.responseText) : null); }
-                    catch (_) { resolve(null); }
-                };
-                xhr.onerror = () => resolve(null);
-                xhr.send();
-            } catch (_) { resolve(null); }
+                if (X) {
+                    const xhr = new X();
+                    xhr.open(method || "GET", url, true);
+                    xhr.setRequestHeader("Accept", "application/json");
+                    if (bodyObj) xhr.setRequestHeader("Content-Type", "application/json");
+                    xhr.onload = () => {
+                        clearTimeout(tmr);
+                        try { finish(xhr.status >= 200 && xhr.status < 300 ? JSON.parse(xhr.responseText) : null); }
+                        catch (_) { finish(null); }
+                    };
+                    xhr.onerror = () => { clearTimeout(tmr); finish(null); };
+                    xhr.ontimeout = () => { clearTimeout(tmr); finish(null); };
+                    xhr.send(bodyObj ? JSON.stringify(bodyObj) : null);
+                    return;
+                }
+            } catch (_) {}
+            if (typeof global.fetch === "function") {
+                const opts = {method: method || "GET", headers:{accept:"application/json"}};
+                if (bodyObj) { opts.headers["content-type"] = "application/json"; opts.body = JSON.stringify(bodyObj); }
+                global.fetch(url, opts)
+                    .then(r => r && r.ok ? r.json() : null)
+                    .then(j => { clearTimeout(tmr); finish(j); }, () => { clearTimeout(tmr); finish(null); });
+                return;
+            }
+            clearTimeout(tmr);
+            finish(null);
         });
     }
     function crEnabled() { return !!(settings && settings.crunchyrollRpc); }
@@ -6513,23 +6545,16 @@
         crState.endAt = crState.startedAt + crDurationMs();
         crPresenceSync();
     }
-    async function crFetchEpisodes(malId) {
-        if (!malId) return [];
-        if (Array.isArray(crState.episodesCache[malId])) return crState.episodesCache[malId];
-        const j = await crHttpGetJson("https://api.jikan.moe/v4/anime/" + malId + "/episodes?page=1");
-        const list = Array.isArray(j && j.data) ? j.data : [];
-        if (list.length) crState.episodesCache[malId] = list;
-        return list;
-    }
     async function crSetEpisodeNumber(epNum, restart) {
         const ep = Math.max(1, Number(epNum) || 1);
         setSetting("crEpisode", ep);
         const malId = Number(settings.crMalId) || 0;
-        if (malId) {
-            const list = await crFetchEpisodes(malId);
-            const found = list.find(x => x && Number(x.mal_id) === ep);
-            if (found && typeof found.title === "string" && found.title.trim()) {
-                setSetting("crEpisodeTitle", found.title.trim());
+        const cached = crState.episodesCache[malId];
+        if (Array.isArray(cached) && cached.length) {
+            const found = cached.find(x => x && Number(x.ep) === ep) || cached[ep - 1];
+            if (found) {
+                if (found.title) setSetting("crEpisodeTitle", found.title);
+                if (found.url) setSetting("crWatchId", found.url);
             }
         }
         if (restart) crRestartTimer();
@@ -6537,58 +6562,72 @@
     }
     async function crSearchAnime(query) {
         const q = String(query || "").trim();
-        if (!q) return;
+        const qLow = q.toLowerCase();
+        const localHits = CR_INSTANT_CATALOG.filter(x => !qLow || x.title.toLowerCase().includes(qLow));
+        crState.searchResults = localHits;
+        if (!q) {
+            crState.searching = false;
+            crState.error = "";
+            notify("badges"); crUiNotify();
+            return;
+        }
         crState.searching = true;
         crState.error = "";
         notify("badges"); crUiNotify();
-        const j = await crHttpGetJson("https://api.jikan.moe/v4/anime?q=" + encodeURIComponent(q) + "&limit=8&sfw=true");
-        if (j && Array.isArray(j.data)) {
-            crState.searchResults = j.data.map(item => {
-                const durMatch = String(item && item.duration || "").match(/(\d+)\s*min/i);
-                const durMin = durMatch ? Math.max(1, Number(durMatch[1])) : 24;
-                const img = (item && item.images && item.images.jpg && (item.images.jpg.large_image_url || item.images.jpg.image_url)) || "";
-                let seasonGuess = 1;
-                const sMatch = String(item.title_english || item.title || "").match(/Season\s*(\d+)|(\d+)(?:nd|rd|th)\s*Season/i);
-                if (sMatch) seasonGuess = Number(sMatch[1] || sMatch[2]) || 1;
+        const gql = "query ($s: String) { Page(perPage: 10) { media(search: $s, type: ANIME, sort: SEARCH_MATCH) { id idMal title { english romaji } episodes duration seasonYear coverImage { extraLarge large } externalLinks { site url } streamingEpisodes { title url site } } } }";
+        const res = await crHttpRequest("https://graphql.anilist.co", "POST", {query: gql, variables: {s: q}}, 4000);
+        const media = res && res.data && res.data.Page && Array.isArray(res.data.Page.media) ? res.data.Page.media : null;
+        if (media && media.length) {
+            const remote = media.map(m => {
+                const t = String((m.title && (m.title.english || m.title.romaji)) || "Anime").trim();
+                const sMatch = t.match(/Season\s*(\d+)|(\d+)(?:nd|rd|th)\s*Season/i);
+                const seasonGuess = sMatch ? (Number(sMatch[1] || sMatch[2]) || 1) : 1;
+                const img = (m.coverImage && (m.coverImage.extraLarge || m.coverImage.large)) || "";
+                const crLink = Array.isArray(m.externalLinks) ? m.externalLinks.find(l => l && /crunchyroll/i.test(l.site || "")) : null;
+                const streamEps = Array.isArray(m.streamingEpisodes) ? m.streamingEpisodes.map((se, idx) => {
+                    const rawT = String(se && se.title || "").replace(/^Episode\s*\d+\s*[-:]\s*/i, "").trim();
+                    return {ep: idx + 1, title: rawT || ("Episode " + (idx + 1)), url: se && se.url || ""};
+                }) : [];
+                const idKey = Number(m.idMal || m.id) || 0;
+                if (idKey && streamEps.length) crState.episodesCache[idKey] = streamEps;
                 return {
-                    malId: Number(item.mal_id) || 0,
-                    title: String(item.title_english || item.title || "Anime").trim(),
-                    episodes: Number(item.episodes) || 0,
-                    durationMin: durMin,
+                    malId: idKey,
+                    title: t,
+                    epTitle: (streamEps[0] && streamEps[0].title) || "Episode 1",
+                    season: seasonGuess,
+                    episode: 1,
+                    episodes: Number(m.episodes) || streamEps.length || 12,
+                    durationMin: Math.max(1, Number(m.duration) || 24),
                     imageUrl: img,
-                    seasonGuess,
-                    year: item.year || (item.aired && item.aired.prop && item.aired.prop.from && item.aired.prop.from.year) || ""
+                    seriesId: (crLink && crLink.url) || "GEXH3W2EZ",
+                    watchId: (streamEps[0] && streamEps[0].url) || "GE00378391ENUS",
+                    year: m.seasonYear || ""
                 };
             });
-            if (!crState.searchResults.length) crState.error = "No anime found for: " + q;
-        } else {
-            crState.searchResults = [];
-            crState.error = "Search request failed. Check connection and try again.";
+            const seen = new Set(remote.map(r => r.title.toLowerCase()));
+            crState.searchResults = remote.concat(localHits.filter(l => !seen.has(l.title.toLowerCase())));
+        } else if (!localHits.length) {
+            crState.error = "No online results found — try another anime title";
         }
         crState.searching = false;
         notify("badges"); crUiNotify();
     }
-    async function crSelectAnime(item) {
+    function crSelectAnime(item) {
         if (!item) return;
         crState.largeAsset = null;
         crState.lastImageUrl = "";
         setSetting("crMalId", item.malId || 0);
         setSetting("crTitle", item.title || "Anime");
-        setSetting("crTotalEpisodes", item.episodes || 0);
+        setSetting("crTotalEpisodes", item.episodes || 12);
         setSetting("crDurationMin", item.durationMin || 24);
         setSetting("crImageUrl", item.imageUrl || "");
-        setSetting("crSeason", item.seasonGuess || 1);
-        setSetting("crEpisode", 1);
-        setSetting("crEpisodeTitle", "Episode 1");
-        if (!crEnabled()) setSetting("crunchyrollRpc", true);
+        setSetting("crSeason", item.season || item.seasonGuess || 1);
+        setSetting("crEpisode", item.episode || 1);
+        setSetting("crEpisodeTitle", item.epTitle || "Episode 1");
+        if (item.seriesId) setSetting("crSeriesId", item.seriesId);
+        if (item.watchId) setSetting("crWatchId", item.watchId);
+        setSetting("crunchyrollRpc", true);
         crRestartTimer();
-        if (item.malId) {
-            const list = await crFetchEpisodes(item.malId);
-            const ep1 = list.find(x => x && Number(x.mal_id) === 1) || list[0];
-            if (ep1 && typeof ep1.title === "string" && ep1.title.trim()) {
-                setSetting("crEpisodeTitle", ep1.title.trim());
-            }
-        }
     }
 
     // Every game playing right now: the one that rotates for Unique games, then the ones kept running for Game time.
@@ -7392,7 +7431,8 @@
                 const crOn = crEnabled(), prog = crProgressInfo();
                 const seCode = crSeasonEpCode(), epTitle = crEpisodeTitleText();
                 const totalEps = Number(settings.crTotalEpisodes) || 0;
-                const toggleCr = () => { haptic("ImpactLight"); animateLayout(); setSetting("crunchyrollRpc", !crOn); };
+                const qLow = animeQuery.trim().toLowerCase();
+                const instantMatches = pickingAnime ? (crState.searchResults.length ? crState.searchResults : CR_INSTANT_CATALOG).filter(x => !qLow || x.title.toLowerCase().includes(qLow)).slice(0, 12) : [];
                 return el(Group, {key:"crunchyroll", title:"Crunchyroll Watching RPC"},
                     Switch ? el(Switch, {
                         key: "crSwitch",
@@ -7401,9 +7441,8 @@
                         icon: rowIcon(9514, "GameControllerIcon"),
                         value: crOn,
                         disabled: false,
-                        onValueChange: v => { haptic("ImpactLight"); animateLayout(); setSetting("crunchyrollRpc", !!v); },
-                        onChange: v => { haptic("ImpactLight"); animateLayout(); setSetting("crunchyrollRpc", typeof v === "boolean" ? v : !crOn); }
-                    }) : actionRow(ui, "crSwitchFallback", "Watching Crunchyroll", crOn ? "ON — Tap to turn off" : "OFF — Tap to turn on", toggleCr, false, false, rowIcon(9514, "GameControllerIcon")),
+                        onValueChange: () => { haptic("ImpactLight"); animateLayout(); setSetting("crunchyrollRpc", !settings.crunchyrollRpc); }
+                    }) : null,
                     crOn ? el(RN.View, {key:"crCard", style:[s.card, {gap:10}]},
                         el(RN.View, {style:{flexDirection:"row", alignItems:"center", gap:12}},
                             settings.crImageUrl ? el(RN.Image, {source:{uri:String(settings.crImageUrl)}, style:{width:60, height:90, borderRadius:8, backgroundColor:"#1e1f22"}}) : null,
@@ -7418,20 +7457,25 @@
                     ) : null,
                     actionRow(ui, "crPick",
                         String(settings.crTitle || "Search & pick anime"),
-                        crOn ? (seCode + " - " + epTitle + " • Tap to search anime") : tr("Tap to search anime and auto-fetch vertical poster, episode title & duration"),
-                        () => { haptic("SELECTION"); animateLayout(); setPickingAnime(!pickingAnime); },
+                        crOn ? (seCode + " - " + epTitle + " • Tap to change anime") : tr("Tap to pick from instant list or search any anime online"),
+                        () => { haptic("SELECTION"); animateLayout(); const next = !pickingAnime; setPickingAnime(next); if (next && !crState.searchResults.length) crState.searchResults = CR_INSTANT_CATALOG; },
                         false, false, rowIcon(9514, "GameControllerIcon")),
                     pickingAnime ? el(RN.View, {key:"crPicker", style:[s.card, {gap:10}]},
                         inputWithButton(ui, "crSearchInput",
-                            {value:animeQuery, placeholder:tr("Search anime (e.g. Lord of Mysteries)"), autoCorrect:false, editable:true, returnKeyType:"search", onSubmitEditing:() => crSearchAnime(animeQuery)},
-                            text => setAnimeQuery(String(text && text.nativeEvent ? text.nativeEvent.text : (text || ""))),
+                            {value:animeQuery, placeholder:tr("Filter instant list or search online"), autoCorrect:false, editable:true, returnKeyType:"search", onSubmitEditing:() => crSearchAnime(animeQuery)},
+                            text => {
+                                const val = String(text && text.nativeEvent ? text.nativeEvent.text : (text || ""));
+                                setAnimeQuery(val);
+                                const low = val.trim().toLowerCase();
+                                crState.searchResults = CR_INSTANT_CATALOG.filter(x => !low || x.title.toLowerCase().includes(low));
+                            },
                             crState.searching ? "Wait" : "Find",
                             () => { haptic("SELECTION"); crSearchAnime(animeQuery); },
                             !animeQuery.trim() || crState.searching),
                         crState.error ? badgeText(crState.error, "text-xs/medium", "text-muted", {color:"#f23f43", fontSize:12}) : null,
-                        crState.searchResults.map(item => actionRow(ui, "cr:" + item.malId,
+                        instantMatches.map(item => actionRow(ui, "cr:" + item.malId + ":" + item.title,
                             item.title + (item.year ? " (" + item.year + ")" : ""),
-                            (item.episodes ? item.episodes + " eps • " : "") + item.durationMin + "m per ep",
+                            "S" + (item.season || 1) + "E" + (item.episode || 1) + " • " + (item.episodes ? item.episodes + " eps • " : "") + item.durationMin + "m",
                             () => { haptic("SELECTION"); animateLayout(); setPickingAnime(false); crSelectAnime(item); },
                             false, false,
                             item.imageUrl ? el(RN.Image, {source:{uri:item.imageUrl}, style:{width:32, height:48, borderRadius:6}}) : rowIcon(9514, "GameControllerIcon")))) : null,
@@ -7481,8 +7525,7 @@
                         subLabel: tr("When the progress bar reaches 100%, automatically start the next episode"),
                         value: !!settings.crAutoNext,
                         disabled: false,
-                        onValueChange: v => { haptic("ImpactLight"); setSetting("crAutoNext", !!v); },
-                        onChange: v => { haptic("ImpactLight"); setSetting("crAutoNext", typeof v === "boolean" ? v : !settings.crAutoNext); }
+                        onValueChange: () => { haptic("ImpactLight"); setSetting("crAutoNext", !settings.crAutoNext); }
                     }) : null);
             })(),
             on ? el(Group, {key:"actions", title:tr("Manage")},
