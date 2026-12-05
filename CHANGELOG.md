@@ -1,3 +1,9 @@
+## [1.21.4](https://github.com/sazokuro/Sazo-Patches/compare/v1.21.3...v1.21.4) (2026-12-05)
+
+### 🐛 Bug Fixes
+
+* **Discord - Crunchyroll RPC:** Fixed anime selection and toggle switch saving by handling Crunchyroll settings at the top of setSetting
+
 ## [1.21.3](https://github.com/sazokuro/Sazo-Patches/compare/v1.21.2...v1.21.3) (2026-12-05)
 
 ### 🐛 Bug Fixes
