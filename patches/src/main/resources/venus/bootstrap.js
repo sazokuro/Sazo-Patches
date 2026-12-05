@@ -77,7 +77,7 @@
     if (features.experiments) selectModules([584, 1392, 1403]);
     if (features.hideAnything) selectModules([14015, 15735, 15736, 9419, 10331, 16133, 16225, 12892, 12897, 12901, 12908, 12909, 13780, 14204, 15590, 17157, 15046, 8805, 9052, 10858, 12942, 14988, 14994, 14925, 14998, 11678, 11679, 14197, 10939, 7158, 14182, 14101, 17156, 17263, 13151, 12000, 10838, 17949, 16773, 17265, 17881, 17869, 11164, 9978, 13759, 12696, 10650, 13769, 8494, 9873]);
     if (features.voiceOptions) { targetModules[584] = 1; targetModules[11372] = 1; targetModules[6145] = 1; }
-    const revision = "1.21.9";
+    const revision = "1.21.10";
     // The Discord build these patches are pinned to (DiscordPatches.kt compatibleWith); shown on the About page.
     const DISCORD_VERSION = "351.11";
     // Module 120 owns setUpDefaltReactNativeEnvironment in this exact asset.
@@ -6373,29 +6373,32 @@
         ]
     };
     const CR_INSTANT_CATALOG = [
-        {malId:20583, seriesId:"GY8VM8MWY", watchId:"GR751KNZY", title:"HAIKYU!!", epTitle:"The End & The Beginning", season:1, totalSeasons:4, episode:1, episodes:25, durationSec:1440, year:2014, imageUrl:"https://www.crunchyroll.com/imgsrv/display/thumbnail/1560x2340/catalog/crunchyroll/d0a1e430d873b6c4479d23d9298874c3.png"},
+        {malId:20583, seriesId:"GY8VM8MWY", watchId:"G9DUE587X", title:"HAIKYU!!", epTitle:"The End & The Beginning", season:1, totalSeasons:4, episode:1, episodes:25, durationSec:1440, year:2014, imageUrl:"https://www.crunchyroll.com/imgsrv/display/thumbnail/1560x2340/catalog/crunchyroll/d0a1e430d873b6c4479d23d9298874c3.png"},
         {malId:54492, seriesId:"G3KHEVDJ7", watchId:"G9DUE587X", title:"The Apothecary Diaries", epTitle:"Maomao", season:1, totalSeasons:2, episode:1, episodes:24, durationSec:1370, year:2023, imageUrl:"https://www.crunchyroll.com/imgsrv/display/thumbnail/1560x2340/catalog/crunchyroll/48231a71ecbe4d39a69d79b43adc9efd.png"},
         {malId:52299, seriesId:"GDKHZEJ0K", watchId:"G9DUE587X", title:"Solo Leveling", epTitle:"I'm Used to It", season:1, totalSeasons:2, episode:1, episodes:12, durationSec:1420, year:2024, imageUrl:"https://www.crunchyroll.com/imgsrv/display/thumbnail/1560x2340/catalog/crunchyroll/13ae20d389c66a1f0c8bf190a66ac9ad.png"},
-        {malId:48849, seriesId:"GEXH3W49E", watchId:"G9DUE587X", title:"Sonny Boy", epTitle:"The Island at the Far End of Summer", season:1, totalSeasons:1, episode:1, episodes:12, durationSec:1440, year:2021, imageUrl:"https://www.crunchyroll.com/imgsrv/display/thumbnail/1560x2340/catalog/crunchyroll/87888240dc8b9e063e590ee149630114.png"},
-        {malId:339, seriesId:"G6497Z43Y", watchId:"G9DUE587X", title:"Serial Experiments Lain", epTitle:"Layer 01: Weird", season:1, totalSeasons:1, episode:1, episodes:13, durationSec:1430, year:1998, imageUrl:"https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx339-443235.jpg"},
-        {malId:169844, seriesId:"GEXH3W2EZ", watchId:"GE00378391ENUS", title:"Lord of Mysteries", epTitle:"Lord of Mysteries Special: The Marked Hunter", season:1, totalSeasons:1, episode:1, episodes:12, durationSec:1128, year:2025, imageUrl:"https://www.crunchyroll.com/imgsrv/display/thumbnail/1560x2340/catalog/crunchyroll/fe327935c67fd8318817853cca73a76c.png"},
-        {malId:21, seriesId:"GRMG8ZQZR", watchId:"GRDQK39GY", title:"One Piece", epTitle:"I'm Luffy! The Man Who's Gonna Be King of the Pirates!", season:1, totalSeasons:1, episode:1, episodes:1122, durationSec:1430, year:1999, imageUrl:"https://www.crunchyroll.com/imgsrv/display/thumbnail/1560x2340/catalog/crunchyroll/4bdc346bdf8addbeb7477f7ee2a890c2.png"},
-        {malId:40748, seriesId:"GRDV0019R", watchId:"G62P00736", title:"Jujutsu Kaisen", epTitle:"Ryomen Sukuna", season:1, totalSeasons:2, episode:1, episodes:24, durationSec:1435, year:2020, imageUrl:"https://www.crunchyroll.com/imgsrv/display/thumbnail/1560x2340/catalog/crunchyroll/d128baf30c0638fafce3fd4e7c9ff37c.png"},
-        {malId:38000, seriesId:"GY5P48XEY", watchId:"G6497Z43Y", title:"Demon Slayer: Kimetsu no Yaiba", epTitle:"Cruelty", season:1, totalSeasons:4, episode:1, episodes:26, durationSec:1425, year:2019, imageUrl:"https://www.crunchyroll.com/imgsrv/display/thumbnail/1560x2340/catalog/crunchyroll/0e9ea4d75ede3b8542aaa2848e04cccd.png"},
-        {malId:52991, seriesId:"GG5H5XQX4", watchId:"G0DUN0271", title:"Frieren: Beyond Journey's End", epTitle:"The Journey's End", season:1, totalSeasons:1, episode:1, episodes:28, durationSec:1440, year:2023, imageUrl:"https://www.crunchyroll.com/imgsrv/display/thumbnail/1560x2340/catalog/crunchyroll/6528adbf0a4e59a5bd22ee3779887838.png"},
-        {malId:57334, seriesId:"GG5H5XQ0D", watchId:"G0DUN0271", title:"DAN DA DAN", epTitle:"That's How Love Starts, Ya Know!", season:1, totalSeasons:1, episode:1, episodes:12, durationSec:1430, year:2024, imageUrl:"https://www.crunchyroll.com/imgsrv/display/thumbnail/1560x2340/catalog/crunchyroll/c4163cf58f10efc8995a2bcdb88a90f5.png"},
-        {malId:44511, seriesId:"GEXH3WKK0", watchId:"GG1U2413M", title:"Chainsaw Man", epTitle:"Dog & Chainsaw", season:1, totalSeasons:1, episode:1, episodes:12, durationSec:1435, year:2022, imageUrl:"https://www.crunchyroll.com/imgsrv/display/thumbnail/1560x2340/catalog/crunchyroll/54412748e5d2bf895ee2979bfa5b0d62.png"},
-        {malId:52588, seriesId:"GG5H5XQ7D", watchId:"G0DUN0271", title:"Kaiju No. 8", epTitle:"The Man Who Became a Kaiju", season:1, totalSeasons:1, episode:1, episodes:12, durationSec:1415, year:2024, imageUrl:"https://www.crunchyroll.com/imgsrv/display/thumbnail/1560x2340/catalog/crunchyroll/2c1650b6f77003bdd385c6ad66baa7a6.png"},
-        {malId:41467, seriesId:"G63VGG2NY", watchId:"G62P00736", title:"BLEACH: Thousand-Year Blood War", epTitle:"The Blood Warfare", season:1, totalSeasons:3, episode:1, episodes:13, durationSec:1450, year:2022, imageUrl:"https://www.crunchyroll.com/imgsrv/display/thumbnail/1560x2340/catalog/crunchyroll/7734c3b1f74562ce4b70f6f7dfb45525.png"},
-        {malId:16498, seriesId:"GR751KNZY", watchId:"G6752702Y", title:"Attack on Titan", epTitle:"To You, in 2000 Years", season:1, totalSeasons:4, episode:1, episodes:25, durationSec:1435, year:2013, imageUrl:"https://www.crunchyroll.com/imgsrv/display/thumbnail/1560x2340/catalog/crunchyroll/e192a1ca9e49bf5597112313d7a1a1af.png"},
-        {malId:50265, seriesId:"G4PH0WXVJ", watchId:"G3KHEV0NW", title:"SPY x FAMILY", epTitle:"Operation Strix", season:1, totalSeasons:2, episode:1, episodes:25, durationSec:1420, year:2022, imageUrl:"https://www.crunchyroll.com/imgsrv/display/thumbnail/1560x2340/catalog/crunchyroll/1d05d76580b92974b125044b3a0bbc8c.png"},
-        {malId:49596, seriesId:"G4PH0WEKE", watchId:"G3KHEV0NW", title:"BLUE LOCK", epTitle:"Dream", season:1, totalSeasons:2, episode:1, episodes:24, durationSec:1430, year:2022, imageUrl:"https://www.crunchyroll.com/imgsrv/display/thumbnail/1560x2340/catalog/crunchyroll/21639936b6695313141f9d5f99557aad.png"}
+        {malId:48849, seriesId:"", watchId:"G9DUE587X", title:"Sonny Boy", epTitle:"The Island at the Far End of Summer", season:1, totalSeasons:1, episode:1, episodes:12, durationSec:1440, year:2021, imageUrl:"https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx132126-4ugVjXMQLAps.png"},
+        {malId:339, seriesId:"", watchId:"G9DUE587X", title:"Serial Experiments Lain", epTitle:"Layer 01: Weird", season:1, totalSeasons:1, episode:1, episodes:13, durationSec:1430, year:1998, imageUrl:"https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx339-443235.jpg"},
+        {malId:41467, seriesId:"", watchId:"G9DUE587X", title:"BLEACH: Thousand-Year Blood War", epTitle:"The Blood Warfare", season:1, totalSeasons:3, episode:1, episodes:13, durationSec:1450, year:2022, imageUrl:"https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx116674-p3zK4PUX2Aag.jpg"},
+        {malId:169844, seriesId:"GEXH3W2EZ", watchId:"G9DUE587X", title:"Lord of Mysteries", epTitle:"Lord of Mysteries Special: The Marked Hunter", season:1, totalSeasons:1, episode:1, episodes:12, durationSec:1128, year:2025, imageUrl:"https://www.crunchyroll.com/imgsrv/display/thumbnail/1560x2340/catalog/crunchyroll/fe327935c67fd8318817853cca73a76c.png"},
+        {malId:21, seriesId:"GRMG8ZQZR", watchId:"G9DUE587X", title:"One Piece", epTitle:"I'm Luffy! The Man Who's Gonna Be King of the Pirates!", season:1, totalSeasons:1, episode:1, episodes:1122, durationSec:1430, year:1999, imageUrl:"https://www.crunchyroll.com/imgsrv/display/thumbnail/1560x2340/catalog/crunchyroll/4bdc346bdf8addbeb7477f7ee2a890c2.png"},
+        {malId:40748, seriesId:"GRDV0019R", watchId:"G9DUE587X", title:"Jujutsu Kaisen", epTitle:"Ryomen Sukuna", season:1, totalSeasons:2, episode:1, episodes:24, durationSec:1435, year:2020, imageUrl:"https://www.crunchyroll.com/imgsrv/display/thumbnail/1560x2340/catalog/crunchyroll/d128baf30c0638fafce3fd4e7c9ff37c.png"},
+        {malId:38000, seriesId:"GY5P48XEY", watchId:"G9DUE587X", title:"Demon Slayer: Kimetsu no Yaiba", epTitle:"Cruelty", season:1, totalSeasons:4, episode:1, episodes:26, durationSec:1425, year:2019, imageUrl:"https://www.crunchyroll.com/imgsrv/display/thumbnail/1560x2340/catalog/crunchyroll/0e9ea4d75ede3b8542aaa2848e04cccd.png"},
+        {malId:52991, seriesId:"GG5H5XQX4", watchId:"G9DUE587X", title:"Frieren: Beyond Journey's End", epTitle:"The Journey's End", season:1, totalSeasons:1, episode:1, episodes:28, durationSec:1440, year:2023, imageUrl:"https://www.crunchyroll.com/imgsrv/display/thumbnail/1560x2340/catalog/crunchyroll/6528adbf0a4e59a5bd22ee3779887838.png"},
+        {malId:57334, seriesId:"GG5H5XQ0D", watchId:"G9DUE587X", title:"DAN DA DAN", epTitle:"That's How Love Starts, Ya Know!", season:1, totalSeasons:1, episode:1, episodes:12, durationSec:1430, year:2024, imageUrl:"https://www.crunchyroll.com/imgsrv/display/thumbnail/1560x2340/catalog/crunchyroll/c4163cf58f10efc8995a2bcdb88a90f5.png"},
+        {malId:44511, seriesId:"GEXH3W29E", watchId:"G9DUE587X", title:"Chainsaw Man", epTitle:"Dog & Chainsaw", season:1, totalSeasons:1, episode:1, episodes:12, durationSec:1435, year:2022, imageUrl:"https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx127230-FlochcFsyoF4.png"},
+        {malId:52588, seriesId:"GG5H5XQ7D", watchId:"G9DUE587X", title:"Kaiju No. 8", epTitle:"The Man Who Became a Kaiju", season:1, totalSeasons:1, episode:1, episodes:12, durationSec:1415, year:2024, imageUrl:"https://www.crunchyroll.com/imgsrv/display/thumbnail/1560x2340/catalog/crunchyroll/2c1650b6f77003bdd385c6ad66baa7a6.png"},
+        {malId:37521, seriesId:"GEXH3WKK0", watchId:"G9DUE587X", title:"VINLAND SAGA", epTitle:"Somewhere Not Here", season:1, totalSeasons:2, episode:1, episodes:24, durationSec:1440, year:2019, imageUrl:"https://www.crunchyroll.com/imgsrv/display/thumbnail/1560x2340/catalog/crunchyroll/54412748e5d2bf895ee2979bfa5b0d62.png"},
+        {malId:16498, seriesId:"GR751KNZY", watchId:"G9DUE587X", title:"Attack on Titan", epTitle:"To You, in 2000 Years", season:1, totalSeasons:4, episode:1, episodes:25, durationSec:1435, year:2013, imageUrl:"https://www.crunchyroll.com/imgsrv/display/thumbnail/1560x2340/catalog/crunchyroll/e192a1ca9e49bf5597112313d7a1a1af.png"},
+        {malId:50265, seriesId:"G4PH0WXVJ", watchId:"G9DUE587X", title:"SPY x FAMILY", epTitle:"Operation Strix", season:1, totalSeasons:2, episode:1, episodes:25, durationSec:1420, year:2022, imageUrl:"https://www.crunchyroll.com/imgsrv/display/thumbnail/1560x2340/catalog/crunchyroll/1d05d76580b92974b125044b3a0bbc8c.png"},
+        {malId:49596, seriesId:"G4PH0WEKE", watchId:"G9DUE587X", title:"BLUE LOCK", epTitle:"Dream", season:1, totalSeasons:2, episode:1, episodes:24, durationSec:1430, year:2022, imageUrl:"https://www.crunchyroll.com/imgsrv/display/thumbnail/1560x2340/catalog/crunchyroll/21639936b6695313141f9d5f99557aad.png"}
     ];
     const crState = {
         startedAt: 0,
         endAt: 0,
         largeAsset: null,
         lastImageUrl: "",
+        season1Poster: "",
+        seasonPosters: {},
         token: "",
         tokenExp: 0,
         episodesCache: {},
@@ -6424,6 +6427,9 @@
         try { dirty.add(key); save(); } catch (_) {}
         if (syncNow !== false) crPresenceSync();
         notify(key); notify("badges"); crUiNotify();
+    }
+    function crNormTitle(s) {
+        return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
     }
     function crHttpRaw(url, method, headersObj, bodyStr, timeoutMs) {
         return new Promise(resolve => {
@@ -6495,25 +6501,28 @@
         const m = s.match(/\/series\/([A-Z0-9]{9})/i);
         return m ? m[1].toUpperCase() : "";
     }
-    function crIsCrunchyrollImage(url) {
-        return /crunchyroll\.com/i.test(String(url || ""));
-    }
-    // Resolves official Crunchyroll poster_tall artwork by seriesId via /content/v2/cms/objects/{seriesId} (works across ALL regions, even US-only shows!)
-    async function crFetchCrunchyrollPosterByIds(seriesIds) {
-        const ids = (Array.isArray(seriesIds) ? seriesIds : [seriesIds]).map(crExtractSeriesId).filter(Boolean);
-        if (!ids.length) return {};
+    async function crFetchVerifiedCrunchyrollPosters(items) {
+        const valid = (Array.isArray(items) ? items : []).filter(x => x && crExtractSeriesId(x.seriesId));
+        if (!valid.length) return;
+        const ids = Array.from(new Set(valid.map(x => crExtractSeriesId(x.seriesId))));
         const token = await crGetDirectToken();
-        if (!token) return {};
+        if (!token) return;
         const url = "https://www.crunchyroll.com/content/v2/cms/objects/" + ids.join(",") + "?locale=en-US";
         const res = await crHttpRaw(url, "GET", {"Authorization": "Bearer " + token, "Accept": "application/json"}, null, 6000);
-        const out = {};
         const data = res && Array.isArray(res.data) ? res.data : [];
-        data.forEach(item => {
-            const sid = item && item.id;
-            const poster = crPickTallPoster(item && item.images);
-            if (sid && poster) out[sid] = poster;
+        const bySid = {};
+        data.forEach(obj => {
+            const sid = obj && obj.id;
+            const poster = crPickTallPoster(obj && obj.images);
+            if (sid && poster) bySid[sid] = {title: String(obj.title || ""), poster};
         });
-        return out;
+        valid.forEach(item => {
+            const sid = crExtractSeriesId(item.seriesId);
+            const hit = sid && bySid[sid];
+            if (hit && crNormTitle(hit.title) === crNormTitle(item.title)) {
+                item.imageUrl = hit.poster;
+            }
+        });
     }
     function crEnabled() { return !!(settings && settings.crunchyrollRpc); }
     function crDurationMs() {
@@ -6712,12 +6721,14 @@
 
         try {
             if (queryTitle) {
-                const gql = "query ($s: String) { Media(search: $s, type: ANIME, format: TV) { id idMal episodes duration streamingEpisodes { title url } } }";
+                const gql = "query ($s: String) { Media(search: $s, type: ANIME, format: TV) { id idMal episodes duration coverImage { extraLarge large } streamingEpisodes { title url } } }";
                 const res = await crHttpRaw("https://graphql.anilist.co", "POST", {"Content-Type": "application/json", "Accept": "application/json"}, JSON.stringify({query: gql, variables: {s: queryTitle}}), 5500);
                 const m = res && res.data && res.data.Media;
                 if (m) {
                     if (!resolvedMalId && m.idMal) resolvedMalId = Number(m.idMal);
                     if (m.episodes && m.episodes > 0 && m.episodes <= 200) detectedMaxEps = Number(m.episodes);
+                    const sPoster = m.coverImage && (m.coverImage.extraLarge || m.coverImage.large);
+                    if (sPoster) crState.seasonPosters[baseTitle + ":S" + sNum] = sPoster;
                     const sEps = Array.isArray(m.streamingEpisodes) ? m.streamingEpisodes : [];
                     sEps.forEach(se => {
                         const raw = String(se && se.title || "").trim();
@@ -6852,9 +6863,16 @@
     }
     async function crChangeSeason(newSeason) {
         const sNum = Math.max(1, Number(newSeason) || 1);
+        const baseTitle = String(settings.crTitle || "").replace(/\s*Season\s*\d+.*$/i, "").trim();
         crSet("crSeason", sNum, false);
         crSet("crEpisode", 1, false);
         const list = await crFetchFullEpisodeList(sNum === 1 ? settings.crMalId : 0, settings.crSeriesId, settings.crTitle, settings.crTotalEpisodes, sNum);
+        const sPoster = sNum === 1 ? (crState.season1Poster || crState.seasonPosters[baseTitle + ":S1"]) : crState.seasonPosters[baseTitle + ":S" + sNum];
+        if (sPoster && sPoster !== settings.crImageUrl) {
+            crState.largeAsset = null;
+            crState.lastImageUrl = "";
+            crSet("crImageUrl", sPoster, false);
+        }
         const ep1 = list && (list.find(x => x && x.ep === 1) || list[0]);
         if (ep1) {
             crSet("crEpisodeTitle", ep1.title || "Episode 1", false);
@@ -6917,7 +6935,7 @@
                     const epItems = epBucket && Array.isArray(epBucket.items) ? epBucket.items : [];
                     const seriesItems = seriesBucket && Array.isArray(seriesBucket.items) ? seriesBucket.items : [];
                     return seriesItems.map(sItem => {
-                        const sId = String(sItem.id || "GDKHZEJ0K");
+                        const sId = String(sItem.id || "");
                         const sTitle = String(sItem.title || "Anime").trim();
                         const sMeta = sItem.series_metadata || {};
                         const poster = crPickTallPoster(sItem.images);
@@ -6979,7 +6997,7 @@
                         const firstEpTitle = (presetEps && presetEps[0]) || (firstEpObj && firstEpObj.title) || "Episode 1";
                         return {
                             malId: idKey,
-                            seriesId: extractedSid || (crLink && crLink.url) || "G3KHEVDJ7",
+                            seriesId: extractedSid,
                             watchId: (firstEpObj && firstEpObj.watchId) || "G9DUE587X",
                             title: t,
                             epTitle: firstEpTitle,
@@ -6996,28 +7014,18 @@
             })()
         ]);
 
-        // Upgrade any non-Crunchyroll imageUrl in aniResults using /content/v2/cms/objects/{seriesId}!
-        const missingIds = aniResults.filter(a => !crIsCrunchyrollImage(a.imageUrl) && crExtractSeriesId(a.seriesId)).map(a => crExtractSeriesId(a.seriesId));
-        if (missingIds.length) {
-            try {
-                const crMap = await crFetchCrunchyrollPosterByIds(missingIds);
-                aniResults.forEach(a => {
-                    const sid = crExtractSeriesId(a.seriesId);
-                    if (sid && crMap[sid]) a.imageUrl = crMap[sid];
-                });
-            } catch (_) {}
-        }
+        await crFetchVerifiedCrunchyrollPosters(aniResults.filter(a => a.season === 1 && a.seriesId));
 
         const merged = [];
         const seenTitles = new Set();
         const aniByTitle = new Map();
-        aniResults.forEach(a => aniByTitle.set(a.title.toLowerCase(), a));
+        aniResults.forEach(a => aniByTitle.set(crNormTitle(a.title), a));
 
         crResults.forEach(cr => {
-            const key = cr.title.toLowerCase();
-            if (seenTitles.has(key)) return;
+            const key = crNormTitle(cr.title);
+            if (!key || seenTitles.has(key)) return;
             seenTitles.add(key);
-            const aniMatch = aniByTitle.get(key) || aniResults.find(a => a.title.toLowerCase().includes(key) || key.includes(a.title.toLowerCase()));
+            const aniMatch = aniByTitle.get(key);
             if (aniMatch) {
                 cr.malId = aniMatch.malId || cr.malId;
                 if (aniMatch.episodes && aniMatch.episodes <= 60) cr.episodes = aniMatch.episodes;
@@ -7026,14 +7034,14 @@
             merged.push(cr);
         });
         aniResults.forEach(a => {
-            const key = a.title.toLowerCase();
-            if (seenTitles.has(key)) return;
+            const key = crNormTitle(a.title);
+            if (!key || seenTitles.has(key)) return;
             seenTitles.add(key);
             merged.push(a);
         });
         localHits.forEach(l => {
-            const key = l.title.toLowerCase();
-            if (seenTitles.has(key)) return;
+            const key = crNormTitle(l.title);
+            if (!key || seenTitles.has(key)) return;
             seenTitles.add(key);
             merged.push(l);
         });
@@ -7050,7 +7058,9 @@
         const durSec = Number(item.durationSec) || ((Number(item.durationMin) || 24) * 60);
         const maxEps = Math.max(1, Number(item.episodes) || 12);
         const sNum = Math.max(1, Number(item.season || item.seasonGuess) || 1);
-        const sid = crExtractSeriesId(item.seriesId);
+        const baseTitle = String(item.title || "").replace(/\s*Season\s*\d+.*$/i, "").trim();
+        crState.season1Poster = sNum === 1 ? String(item.imageUrl || "") : "";
+        if (item.imageUrl) crState.seasonPosters[baseTitle + ":S" + sNum] = String(item.imageUrl);
         crSet("crMalId", Number(item.malId) || 0, false);
         crSet("crTitle", String(item.title || "Anime"), false);
         crSet("crTotalEpisodes", maxEps, false);
@@ -7061,22 +7071,10 @@
         crSet("crSeason", sNum, false);
         crSet("crEpisode", 1, false);
         crSet("crEpisodeTitle", String(item.epTitle || "Episode 1"), false);
-        if (item.seriesId) crSet("crSeriesId", String(item.seriesId), false);
-        if (item.watchId) crSet("crWatchId", String(item.watchId), false);
+        crSet("crSeriesId", String(item.seriesId || "GDKHZEJ0K"), false);
+        crSet("crWatchId", String(item.watchId || "G9DUE587X"), false);
         crSet("crunchyrollRpc", true, false);
         crRestartTimer();
-
-        // If the selected anime's poster is not yet an official Crunchyroll imgsrv URL, upgrade it from /content/v2/cms/objects/{seriesId}!
-        if (!crIsCrunchyrollImage(item.imageUrl) && sid) {
-            crFetchCrunchyrollPosterByIds([sid]).then(crMap => {
-                if (crMap && crMap[sid]) {
-                    item.imageUrl = crMap[sid];
-                    crState.largeAsset = null;
-                    crState.lastImageUrl = "";
-                    crSet("crImageUrl", crMap[sid], true);
-                }
-            }).catch(() => {});
-        }
 
         const fullList = await crFetchFullEpisodeList(item.malId, item.seriesId, item.title, maxEps, sNum);
         const ep1 = fullList && (fullList.find(x => x && x.ep === 1) || fullList[0]);

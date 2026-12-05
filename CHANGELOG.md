@@ -1,3 +1,9 @@
+## [1.21.10](https://github.com/sazokuro/Sazo-Patches/compare/v1.21.9...v1.21.10) (2026-12-05)
+
+### 🐛 Bug Fixes
+
+* **Discord - Crunchyroll RPC:** Fixed mismatched covers by verifying Crunchyroll CMS object titles and fetching season artwork when available
+
 ## [1.21.9](https://github.com/sazokuro/Sazo-Patches/compare/v1.21.8...v1.21.9) (2026-12-05)
 
 ### 🐛 Bug Fixes
