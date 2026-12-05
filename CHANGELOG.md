@@ -1,3 +1,9 @@
+## [1.21.7](https://github.com/sazokuro/Sazo-Patches/compare/v1.21.6...v1.21.7) (2026-12-05)
+
+### 🐛 Bug Fixes
+
+* **Discord - Crunchyroll RPC:** Fixed missing anime and episode titles with multi-source search, added season and episode picker with strict limits, and moved Quests to top
+
 ## [1.21.6](https://github.com/sazokuro/Sazo-Patches/compare/v1.21.5...v1.21.6) (2026-12-05)
 
 ### 🐛 Bug Fixes

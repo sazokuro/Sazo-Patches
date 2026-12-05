@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-05T14:00:00",
-  "description": "## [1.21.6](https://github.com/sazokuro/Sazo-Patches/compare/v1.21.5...v1.21.6) (2026-12-05)\n\n### 🐛 Bug Fixes\n\n* **Discord - Crunchyroll RPC:** Fixed scroll episode badge formatting, added direct Crunchyroll API fetching with exact durations, and synced Activity tab\n",
-  "download_url": "https://github.com/sazokuro/Sazo-Patches/releases/download/v1.21.6/patches-1.21.6.mpp",
-  "page_url": "https://github.com/sazokuro/Sazo-Patches/releases/tag/v1.21.6",
+  "created_at": "2026-12-05T14:30:00",
+  "description": "## [1.21.7](https://github.com/sazokuro/Sazo-Patches/compare/v1.21.6...v1.21.7) (2026-12-05)\n\n### 🐛 Bug Fixes\n\n* **Discord - Crunchyroll RPC:** Fixed missing anime and episode titles with multi-source search, added season and episode picker with strict limits, and moved Quests to top\n",
+  "download_url": "https://github.com/sazokuro/Sazo-Patches/releases/download/v1.21.7/patches-1.21.7.mpp",
+  "page_url": "https://github.com/sazokuro/Sazo-Patches/releases/tag/v1.21.7",
   "signature_download_url": "",
-  "version": "1.21.6"
+  "version": "1.21.7"
 }
