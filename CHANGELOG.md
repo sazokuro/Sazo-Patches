@@ -1,3 +1,9 @@
+## [1.21.5](https://github.com/sazokuro/Sazo-Patches/compare/v1.21.4...v1.21.5) (2026-12-05)
+
+### 🐛 Bug Fixes
+
+* **Discord - Crunchyroll RPC:** Fixed vertical poster ratio, Crunchyroll header icon, episode badge regex, Watch buttons, and live Gateway presence broadcasting
+
 ## [1.21.4](https://github.com/sazokuro/Sazo-Patches/compare/v1.21.3...v1.21.4) (2026-12-05)
 
 ### 🐛 Bug Fixes

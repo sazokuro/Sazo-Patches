@@ -28,7 +28,7 @@
     if (features.reviewDB) selectModules([14101, 14995, 15048, 11024, 6542, 7172, 1392, 584]);
     if (features.readAll) targetModules[17439] = 1;
     if (features.quests) selectModules([584, 7656, 10002, 14713, 14748]);
-    if (features.badges) selectModules([584, 1392, 6015, 8590, 10002, 14713, 14748]);
+    if (features.badges) selectModules([14044, 11205, 584, 1392, 6015, 8590, 10002, 14713, 14748]);
     if (features.systemEmoji) targetModules[7098] = 1;
     if (features.gestures) selectModules([8254, 9738, 13762, 12935, 1392, 11114]);
     if (features.validUser) selectModules([584, 1392]);
@@ -77,7 +77,7 @@
     if (features.experiments) selectModules([584, 1392, 1403]);
     if (features.hideAnything) selectModules([14015, 15735, 15736, 9419, 10331, 16133, 16225, 12892, 12897, 12901, 12908, 12909, 13780, 14204, 15590, 17157, 15046, 8805, 9052, 10858, 12942, 14988, 14994, 14925, 14998, 11678, 11679, 14197, 10939, 7158, 14182, 14101, 17156, 17263, 13151, 12000, 10838, 17949, 16773, 17265, 17881, 17869, 11164, 9978, 13759, 12696, 10650, 13769, 8494, 9873]);
     if (features.voiceOptions) { targetModules[584] = 1; targetModules[11372] = 1; targetModules[6145] = 1; }
-    const revision = "1.21.4";
+    const revision = "1.21.5";
     // The Discord build these patches are pinned to (DiscordPatches.kt compatibleWith); shown on the About page.
     const DISCORD_VERSION = "351.11";
     // Module 120 owns setUpDefaltReactNativeEnvironment in this exact asset.
@@ -6336,7 +6336,7 @@
             activity:entry ? badgeActivityPayload(entry) : null});
     }
 
-    const CRUNCHYROLL_APP_ID = "1220030816395890798";
+    const CRUNCHYROLL_APP_ID = "981509069309354054";
     const CR_INSTANT_CATALOG = [
         {malId:169844, title:"Lord of Mysteries", epTitle:"Lord of Mysteries Special: The Marked Hunter", season:4, episode:3, episodes:12, durationMin:19, year:2025, seriesId:"GEXH3W2EZ", watchId:"GE00378391ENUS", imageUrl:"https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx169844-g5d8ce3K3nB4.jpg"},
         {malId:151807, title:"Solo Leveling", epTitle:"I'm Used to It", season:1, episode:1, episodes:12, durationMin:24, year:2024, seriesId:"GDKHZEJ0K", watchId:"G9DUE587X", imageUrl:"https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx151807-m1gX3iwfIsLu.png"},
@@ -6433,6 +6433,12 @@
         const e = Math.max(1, Number(settings.crEpisode) || 1);
         return "S" + s + "E" + e;
     }
+    // Discord 351.11 module 8544 (getEpisodeBadgeText) matches RegExp: /Season (?<seasonNum>\d+) Episode (?<episodeNum>\d+)/
+    function crLargeTextForEpisodeBadge() {
+        const s = Math.max(1, Number(settings.crSeason) || 1);
+        const e = Math.max(1, Number(settings.crEpisode) || 1);
+        return "Season " + s + " Episode " + e;
+    }
     function crEpisodeTitleText() {
         const epTitle = String(settings.crEpisodeTitle || "").trim();
         return epTitle || ("Episode " + Math.max(1, Number(settings.crEpisode) || 1));
@@ -6451,7 +6457,7 @@
             button_urls: [watchUrl, seriesUrl]
         };
     }
-    function crActivityPayload() {
+    function crActivityPayload(forGateway) {
         if (!crEnabled()) return null;
         if (!crState.startedAt || !crState.endAt || Date.now() >= crState.endAt) {
             crState.startedAt = Date.now();
@@ -6459,15 +6465,14 @@
         }
         const title = String(settings.crTitle || "Crunchyroll").trim() || "Crunchyroll";
         const epTitle = crEpisodeTitleText();
-        const seCode = crSeasonEpCode();
+        const largeText = crLargeTextForEpisodeBadge();
         const btns = crWatchButtons();
-        const large = crState.largeAsset || (settings.crImageUrl ? String(settings.crImageUrl) : null);
-        const assets = {large_text: seCode};
+        const large = crState.largeAsset || (!forGateway && settings.crImageUrl ? String(settings.crImageUrl) : null);
+        const assets = {large_text: largeText};
         if (large) assets.large_image = large;
         return {
             name: "Crunchyroll",
             application_id: CRUNCHYROLL_APP_ID,
-            platform: "crunchyroll",
             type: 3,
             details: title,
             state: epTitle,
@@ -6478,12 +6483,27 @@
             flags: 0
         };
     }
+    function crBroadcastGateway() {
+        try {
+            const lps = inspectedExport(14713, "localPresenceState");
+            const store = inspectedExport(6015, "default");
+            if (lps && typeof lps.emitPresenceUpdate === "function" && store && typeof store.getLocalPresence === "function") {
+                lps.emitPresenceUpdate(store.getLocalPresence());
+                return;
+            }
+            const sock = inspectedExport(14713, "socket");
+            if (sock && typeof sock.presenceUpdate === "function" && store && typeof store.getLocalPresence === "function") {
+                const p = store.getLocalPresence();
+                if (p) sock.presenceUpdate(p.status, p.since, p.activities, p.afk);
+            }
+        } catch (_) {}
+    }
     async function crResolveExternalAssets() {
         if (!crEnabled()) return;
         const imgUrl = String(settings.crImageUrl || "").trim();
         if (!imgUrl || (imgUrl === crState.lastImageUrl && crState.largeAsset)) return;
         crState.lastImageUrl = imgUrl;
-        const appIds = ["497898978466070528", "356869127241072640", CRUNCHYROLL_APP_ID];
+        const appIds = [CRUNCHYROLL_APP_ID, "497898978466070528", "356869127241072640"];
         if (badges.current && badges.current.game && badges.current.game.id) appIds.unshift(badges.current.game.id);
         for (const appId of appIds) {
             try {
@@ -6541,8 +6561,9 @@
             type: "LOCAL_ACTIVITY_UPDATE",
             socketId: "venus-crunchyroll",
             pid: BADGE_PID + 99,
-            activity: active ? crActivityPayload() : null
+            activity: active ? crActivityPayload(false) : null
         });
+        crBroadcastGateway();
         notify("badges"); crUiNotify();
     }
     function crRestartTimer() {
@@ -6637,6 +6658,27 @@
         if (item.watchId) crSet("crWatchId", String(item.watchId), false);
         crSet("crunchyrollRpc", true, false);
         crRestartTimer();
+    }
+    function crHookUserProfileActivity(exports) {
+        if (!exports || typeof exports.default !== "function" || exports.__crHooked) return exports;
+        return hookComponent(exports, (orig, self, args) => {
+            const props = args && args[0];
+            if (props && props.activity && props.activity.application_id === CRUNCHYROLL_APP_ID && props.currentUser && props.user && props.currentUser.id === props.user.id) {
+                const clonedProps = Object.assign({}, props, {currentUser: Object.assign({}, props.currentUser, {id: "0"})});
+                return orig.call(self, clonedProps);
+            }
+            return orig.apply(self, args);
+        });
+    }
+    function crHookActivityMetadata(exports) {
+        if (!exports || typeof exports.getMetadata !== "function") return exports;
+        return hookExport(exports, "getMetadata", (orig, self, args) => {
+            const act = args && args[0];
+            if (act && act.metadata && Array.isArray(act.metadata.button_urls) && act.metadata.button_urls.length) {
+                return Promise.resolve(act.metadata);
+            }
+            return orig.apply(self, args);
+        });
     }
 
     // Every game playing right now: the one that rotates for Unique games, then the ones kept running for Game time.
@@ -6915,10 +6957,10 @@
         const store = exports && exports.default;
         if (!store || badges.patchedRunning || typeof store.getActivities !== "function") return exports;
         badges.patchedRunning = true;
-        const inject = list => {
+        const inject = (list, forGateway) => {
             let arr = (Array.isArray(list) ? list : []).filter(a => !a || a.application_id !== CRUNCHYROLL_APP_ID);
             if (crEnabled()) {
-                const crAct = crActivityPayload();
+                const crAct = crActivityPayload(!!forGateway);
                 if (crAct) arr = [crAct].concat(arr);
             }
             if (!badgeNeedsGame()) return arr;
@@ -6933,13 +6975,18 @@
             const missing = active.filter(e => !seen.has(e.game.id)).map(e => byId.get(e.game.id));
             return missing.length ? replaced.concat(missing) : replaced;
         };
-        // getActivities(userId) and getUnfilteredActivities(userId) are read for every presence row: the one-argument call
-        // skips the arguments object and apply (Hermes HBC98: 109.4 -> 91.8 us per 100 calls, 1.19x).
-        const presence = (orig, self, args) => inject(orig.apply(self, args));
-        presence.call1 = (orig, self, id) => inject(orig.call(self, id));
+        const presence = (orig, self, args) => inject(orig.apply(self, args), false);
+        presence.call1 = (orig, self, id) => inject(orig.call(self, id), false);
         let patched = hookExport(store, "getActivities", presence);
         if (typeof store.getUnfilteredActivities === "function")
             patched = hookExport(patched, "getUnfilteredActivities", presence);
+        if (typeof store.getLocalPresence === "function") {
+            patched = hookExport(patched, "getLocalPresence", (orig, self, args) => {
+                const res = orig.apply(self, args);
+                if (!res || typeof res !== "object") return res;
+                return Object.assign({}, res, {activities: inject(res.activities, true)});
+            });
+        }
         return replaceValue(exports, "default", patched);
     }
     // Add hours now (advanced, behind its warning). Discord only sees play sessions, so each one is sent the way the
@@ -23486,6 +23533,8 @@
                 return (features.quests || features.badges || features.userNotif || features.removedAlerts) ? hookGatewaySocket(exports) : exports;
             case 14748: return (features.quests || features.badges || features.userNotif || features.removedAlerts) ? hookPauseGateway(exports) : exports;
             case 6015: if (features.dndBanners && exports && exports.default) dndBanners.presence = exports.default; return features.badges ? hookSelfPresenceStore(exports) : exports;
+            case 14044: return features.badges ? crHookUserProfileActivity(exports) : exports;
+            case 11205: return features.badges ? crHookActivityMetadata(exports) : exports;
             case 9839: return features.cloneExpressions ? hookComponent(exports, cloneEmojiSheet) : exports;
             case 10078: return features.cloneExpressions ? hookComponent(exports, cloneStickerSheet) : exports;
             case 13511: return features.dndBanners ? hookExport(exports, "shouldNotify", dndShouldNotify) : exports;
