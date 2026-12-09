@@ -1,3 +1,9 @@
+## [1.22.4](https://github.com/sazokuro/Sazo-Patches/compare/v1.22.3...v1.22.4) (2026-12-09)
+
+### 🐛 Bug Fixes
+
+* **Discord - Keep media playing:** Fixed `Keep media playing` failing to match `Lkc/d1;` on the new Discord build
+
 ## [1.22.3](https://github.com/sazokuro/Sazo-Patches/compare/v1.22.2...v1.22.3) (2026-12-09)
 
 ### 🐛 Bug Fixes

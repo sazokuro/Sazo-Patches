@@ -17,7 +17,7 @@ private const val MAIN_ACTIVITY = "Lcom/discord/main/MainActivity;"
 private const val REACT_ACTIVITY = "Lzi/g;"
 private const val AUDIO_PLAYER_MANAGER = "Lcom/discord/chat/presentation/message/view/voicemessages/AudioPlayerModule;"
 private const val MEDIA_VIEW = "Lcom/discord/chat/presentation/message/view/MediaView;"
-private const val MEDIA_VIEW_LIFECYCLE = "Lcom/discord/chat/presentation/message/view/MediaView\$lifecycleListener\$1;"
+private const val MEDIA_VIEW_LIFECYCLE = "Lkc/d1;"
 private const val MEDIA_PLAYBACK_PERMISSION = "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
 
 /**
@@ -113,7 +113,12 @@ internal fun keepVideoPlaying(method: MutableMethod) {
     requireUnpatched(method, "venus-")
     method.addInstructions(0, """
         move-object/from16 v0, p0
-        iget-object v0, v0, $MEDIA_VIEW_LIFECYCLE->this${'$'}0:$MEDIA_VIEW
+        iget-object v0, v0, $MEDIA_VIEW_LIFECYCLE->e:Ljava/lang/Object;
+        instance-of v0, v0, Landroid/view/View;
+        if-eqz v0, :venus_pause_video
+        move-object/from16 v0, p0
+        iget-object v0, v0, $MEDIA_VIEW_LIFECYCLE->e:Ljava/lang/Object;
+        check-cast v0, Landroid/view/View;
         invoke-static {v0}, $BACKGROUND_MEDIA->keepVideo(Landroid/view/View;)Z
         move-result v0
         if-eqz v0, :venus_pause_video
