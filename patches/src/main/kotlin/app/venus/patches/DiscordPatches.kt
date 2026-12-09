@@ -681,7 +681,7 @@ internal const val FONT_MANAGER = "Lqo/c;"
 internal const val FONT_STYLE = "Lqo/b;"
 internal const val SYSTEM_FONT = "Lapp/venus/font/SystemFont;"
 /** Instructions [useSystemFont] adds before Discord's own font lookup, counting the nop its label lands on. */
-internal const val SYSTEM_FONT_GUARD_SIZE = 9
+internal const val SYSTEM_FONT_GUARD_SIZE = 16
 
 /**
  * Every Discord text, React Native or native chat, gets its font from this one ReactFontManager method.
@@ -696,8 +696,18 @@ internal fun useSystemFont(method: app.morphe.patcher.util.proxy.mutableTypes.Mu
     method.addInstructions(0, """
         sget-boolean v0, $SYSTEM_FONT->enabled:Z
         if-eqz v0, :venus_discord_font
-        invoke-virtual {p2}, $FONT_STYLE->getNearestStyle()I
-        move-result v0
+        iget v0, p2, $FONT_STYLE->b:I
+        const/16 v1, 0x2bc
+        if-lt v0, v1, :venus_font_not_bold
+        const/4 v0, 0x1
+        goto :venus_font_italic
+        :venus_font_not_bold
+        const/4 v0, 0x0
+        :venus_font_italic
+        iget-boolean v1, p2, $FONT_STYLE->a:Z
+        if-eqz v1, :venus_font_style_ready
+        or-int/lit8 v0, v0, 0x2
+        :venus_font_style_ready
         invoke-static {p1, v0}, $SYSTEM_FONT->typeface(Ljava/lang/String;I)Landroid/graphics/Typeface;
         move-result-object v0
         if-eqz v0, :venus_discord_font

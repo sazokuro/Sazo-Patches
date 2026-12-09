@@ -1,3 +1,9 @@
+## [1.22.6](https://github.com/sazokuro/Sazo-Patches/compare/v1.22.5...v1.22.6) (2026-12-09)
+
+### 🐛 Bug Fixes
+
+* **Discord - Force system font:** Fixed `NoSuchMethodError` on `Lqo/b;->getNearestStyle` by reading `Lqo/b;` weight and italic fields directly
+
 ## [1.22.5](https://github.com/sazokuro/Sazo-Patches/compare/v1.22.4...v1.22.5) (2026-12-09)
 
 ### 🐛 Bug Fixes

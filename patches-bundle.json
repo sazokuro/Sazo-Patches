@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-09T06:45:41",
-  "description": "### \ud83d\udc1b Bug Fixes\n\n* **Discord:** Fixed startup crashes from `kotlin/jvm/internal/Intrinsics` in extensions and `La9/a;->invoke` bundle loader hook on the new Discord build\n",
-  "download_url": "https://github.com/sazokuro/Sazo-Patches/releases/download/v1.22.5/patches-1.22.5.mpp",
-  "page_url": "https://github.com/sazokuro/Sazo-Patches/releases/tag/v1.22.5",
+  "created_at": "2026-12-09T07:05:21",
+  "description": "### \ud83d\udc1b Bug Fixes\n\n* **Discord - Force system font:** Fixed `NoSuchMethodError` on `Lqo/b;->getNearestStyle` by reading `Lqo/b;` weight and italic fields directly\n",
+  "download_url": "https://github.com/sazokuro/Sazo-Patches/releases/download/v1.22.6/patches-1.22.6.mpp",
+  "page_url": "https://github.com/sazokuro/Sazo-Patches/releases/tag/v1.22.6",
   "signature_download_url": "",
-  "version": "1.22.5"
+  "version": "1.22.6"
 }
