@@ -21,8 +21,8 @@ private data class Quad<A, B, C, D>(val a: A, val b: B, val c: C, val d: D)
 fun main(args: Array<String>) {
     val groups = listOf(HbcPrivacy.analytics, HbcPrivacy.telemetry, HbcPrivacy.crash)
     val natives = NativePrivacy.crash + NativePrivacy.telemetry + NativePrivacy.attribution + NativePrivacy.advertising
-    check(natives.size == 139 && natives.distinct().size == natives.size)
-    check(groups.flatten().size == 102 && groups.flatten().map { it.offset }.distinct().size == 102)
+    check(natives.size == 108 && natives.distinct().size == natives.size)
+    check(groups.flatten().size == 101 && groups.flatten().map { it.offset }.distinct().size == 101)
     check(HbcPrivacy.resolvedPromise.last() == 6.toByte())
     // Cross-check every opcode constant against scripts/hbc/ops.txt (Hermes 250829098 BytecodeList.def)
     // so an opcode number typo like LoadParam=52 (DivN) instead of 137 can never pass build validation.
@@ -101,13 +101,13 @@ fun main(args: Array<String>) {
     val dex = DexFileFactory.loadDexContainer(apk, Opcodes.getDefault())
     val methods = dex.dexEntryNames.flatMap { dex.getEntry(it)!!.dexFile.classes.flatMap { it.methods } }
     // Assemble the shared loader in isolation and verify that it cannot select a file/OTA loader.
-    val loader = MutableMethod(methods.single { it.definingClass == "Lcom/facebook/react/runtime/ReactInstance;" && it.name == "loadJSBundle" })
+    val loader = MutableMethod(methods.single { it.definingClass == "La9/a;" && it.name == "invoke" })
     pinPackagedDiscordBundle(loader)
     val loaderPrefix = loader.implementation!!.instructions.take(5)
     check(loaderPrefix.mapNotNull { ((it as? ReferenceInstruction)?.reference as? StringReference)?.string } == listOf("assets://index.android.bundle"))
     check(loaderPrefix.mapNotNull { ((it as? ReferenceInstruction)?.reference as? MethodReference)?.name } == listOf("createAssetLoader"))
     // Launch OTA checks return no Future; a check with a callback runs Discord's own code unchanged.
-    val otaMethod = methods.single { it.definingClass == BUNDLE_UPDATER && it.name == "checkForUpdate" && it.parameterTypes.size == 2 }
+    val otaMethod = methods.single { it.definingClass == BUNDLE_UPDATER && it.name == "b" && it.parameterTypes.size == 4 }
     val otaUntouched = otaMethod.implementation!!.instructions.map { it.opcode }
     val ota = MutableMethod(otaMethod)
     skipLaunchOtaChecks(ota)
@@ -118,7 +118,7 @@ fun main(args: Array<String>) {
     check(otaGuarded.take(OTA_GUARD_SIZE).map { it.opcode } == listOf(Opcode.IF_NEZ, Opcode.CONST_4, Opcode.RETURN_OBJECT, Opcode.NOP))
     check((otaGuarded[0] as OneRegisterInstruction).registerA == ota.implementation!!.registerCount - 1) { "OTA guard must test the callback" }
     // Quest Completer's User-Agent guard, assembled on Discord's real interceptor (a detached fixture, not a Patcher run).
-    val interceptorMethod = methods.single { it.definingClass == USER_AGENT_INTERCEPTOR && it.name == "intercept" }
+    val interceptorMethod = methods.single { it.definingClass == USER_AGENT_INTERCEPTOR && it.name == "a" }
     val untouched = interceptorMethod.implementation!!.instructions.map { it.opcode }
     val interceptor = MutableMethod(interceptorMethod)
     keepDesktopQuestAgent(interceptor)
@@ -159,7 +159,7 @@ fun main(args: Array<String>) {
             it.parameterTypes.map { p -> p.toString() } == call.parameterTypes.map { p -> p.toString() } }) { "Unresolved host call $call" }
     check((guard[10] as FiveRegisterInstruction).let { it.registerC == parameter && it.registerD == 0 }) { "Guard must proceed with the original request" }
     // Force system font: assembled on Discord's real font lookup and Application.onCreate (detached fixtures).
-    val fontMethod = methods.single { it.definingClass == FONT_MANAGER && it.name == "getTypeface" &&
+    val fontMethod = methods.single { it.definingClass == FONT_MANAGER && it.name == "a" &&
         it.parameterTypes.map { p -> p.toString() } == listOf("Ljava/lang/String;", FONT_STYLE, "Landroid/content/res/AssetManager;") }
     val fontOriginal = fontMethod.implementation!!.instructions.map { it.opcode }
     val font = MutableMethod(fontMethod)
@@ -235,7 +235,7 @@ fun main(args: Array<String>) {
         check(dexClasses.any { c -> c.type == field.definingClass && c.fields.any { it.name == field.name && it.type == field.type } }) { "Unresolved reply guard field $field" }
     checkBranches(reply, "Reply guard")
     // Message highlights (#60) and Bulk delete (#94): assembled on Discord's real HighlightedMessageDrawer.drawHighlight (a detached fixture).
-    val gutterMethod = methods.single { it.definingClass == HIGHLIGHT_DRAWER && it.name == "drawHighlight" && it.parameterTypes.size == 4 }
+    val gutterMethod = methods.single { it.definingClass == HIGHLIGHT_DRAWER && it.name == "c" && it.parameterTypes.size == 2 }
     val gutterOriginal = gutterMethod.implementation!!.instructions.map { it.opcode }
     val gutter = MutableMethod(gutterMethod)
     scaleMessageGutterWidth(gutter)
@@ -274,7 +274,7 @@ fun main(args: Array<String>) {
         r.definingClass == SECURITY_KEY_MODULE && r.name == "reject" && r.parameterTypes.size == 3 } == true } == true }.map { it.definingClass + "->" + it.name }.toSet()
     check(rejectCallers == setOf("$SECURITY_KEY_MODULE->reject", "$SECURITY_KEY_MODULE->reject\$default", "$SECURITY_KEY_MODULE->access\$reject")) { "Security key reject callers changed: $rejectCallers" }
     // Force system emojis: the one native emoji picture lookup, its reopen bridge and the launch-time setting read.
-    val emojiMethod = methods.single { it.definingClass == SURROGATES && it.name == "toAssetUrl-impl" &&
+    val emojiMethod = methods.single { it.definingClass == SURROGATES && it.name == "D" &&
         it.parameterTypes.map { p -> p.toString() } == listOf("Ljava/lang/String;") && it.returnType == "Ljava/lang/String;" }
     check(emojiMethod.accessFlags and 8 != 0) { "toAssetUrl-impl is no longer static" }
     val emojiOriginal = emojiMethod.implementation!!.instructions.map { it.opcode }
@@ -643,11 +643,20 @@ private fun checkHermesSelections(original: ByteArray, groups: List<List<HbcPriv
     val header = ByteBuffer.wrap(original).order(ByteOrder.LITTLE_ENDIAN)
     for (target in groups.flatten()) {
         val small = 128 + target.id * 12
-        check(original[small + 11].toInt() and 32 != 0)
-        val large = (((header.getInt(small + 4) ushr 14) and 255) shl 24) or (header.getInt(small) and 0x1ffffff)
-        check(header.getInt(large) == target.offset && header.getInt(large + 12) == target.size)
-        check(original[large + 36].toInt() and 0xc8 == 0) // Normal, no exception handler.
-        val firstPointerRegister = header.getInt(large + 20) + header.getInt(large + 24)
+        val isExpanded = original[small + 11].toInt() and 32 != 0
+        check(isExpanded == target.expandedHeaderHash.isNotEmpty())
+        val (firstPointerRegister, frameSize, readCount) = if (isExpanded) {
+            val large = (((header.getInt(small + 4) ushr 14) and 255) shl 24) or (header.getInt(small) and 0x1ffffff)
+            check(header.getInt(large) == target.offset && header.getInt(large + 12) == target.size)
+            check(original[large + 36].toInt() and 0xc8 == 0) // Normal, no exception handler.
+            Triple(header.getInt(large + 20) + header.getInt(large + 24), header.getInt(large + 28), original[large + 32].toInt() and 255)
+        } else {
+            val w1 = header.getInt(small)
+            val w2 = header.getInt(small + 4)
+            check((w1 and 0x1ffffff) == target.offset && (w2 and 0x3fff) == target.size)
+            check(original[small + 11].toInt() and 0xc8 == 0)
+            Triple(((w2 ushr 22) and 31) + ((w2 ushr 27) and 31), original[small + 8].toInt() and 255, original[small + 9].toInt() and 255)
+        }
         val lowestUsedRegister = when (target.name) {
             "startRecordingAnalyticsEvents" -> 1
             "trackCrash" -> 8
@@ -655,8 +664,8 @@ private fun checkHermesSelections(original: ByteArray, groups: List<List<HbcPriv
             else -> 6
         }
         check(firstPointerRegister <= lowestUsedRegister) { "Stub uses a non-GC-visible register: ${target.name} #${target.id}" }
-        check(header.getInt(large + 28) >= if (target.name == "send") 10 else if (target.promise) 9 else if (target.name == "timeRequire") 8 else lowestUsedRegister + 1)
-        if (target.promise) check(original[large + 32].toInt() and 255 >= 2)
+        check(frameSize >= if (target.name == "send") 10 else if (target.promise) 9 else if (target.name == "timeRequire") 8 else lowestUsedRegister + 1)
+        if (target.promise) check(readCount >= 2)
     }
     // Hermes deduplicates identical bytecode, so one body can belong to several functions. A stub on a shared
     // body also replaces the others: trackAppUIViewed2 shared createThread_'s and forum posts stopped (#93).
