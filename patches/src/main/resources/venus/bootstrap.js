@@ -77,7 +77,7 @@
     if (features.experiments) selectModules([572, 1388, 1404]);
     if (features.hideAnything) selectModules([14926, 16259, 16260, 14327, 11154, 16747, 16844, 13256, 13262, 13266, 13278, 13279, 14149, 15142, 16066, 17827, 15528, 8675, 8677, 9867, 13312, 15450, 15456, 15383, 15464, 13679, 13680, 15135, 13933, 7593, 15107, 15023, 17826, 17931, 13520, 13208, 9586, 19222, 17404, 17933, 19140, 19128, 12155, 12271, 12323, 9059, 10817, 12335, 7218, 9850]);
     if (features.voiceOptions) { targetModules[572] = 1; targetModules[10358] = 1; targetModules[6855] = 1; }
-    const revision = "1.22.2";
+    const revision = "1.22.3";
     // The Discord build these patches are pinned to (DiscordPatches.kt compatibleWith); shown on the About page.
     const DISCORD_VERSION = "351.11";
     // Module 120 owns setUpDefaltReactNativeEnvironment in this exact asset.

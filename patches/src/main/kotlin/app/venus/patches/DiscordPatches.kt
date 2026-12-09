@@ -1292,8 +1292,8 @@ internal val HANDSFREE_CALLS = mapOf(
  */
 internal val HANDSFREE_SITES = listOf(
     Quad4("Le9/n;", "g", listOf("Z"), 3),
-    Quad4("Le9/n;", "k", listOf("Le9/q;"), 4),
-    Quad4("Le9/m;", "g", listOf("Z"), 3),
+    Quad4("Le9/n;", "k", listOf("Le9/q;"), 1),
+    Quad4("Le9/m;", "g", listOf("Z"), 2),
     Quad4("Le9/m;", "A", listOf("Landroid/media/AudioDeviceInfo;"), 1),
     Quad4("Le9/l;", "onAudioDevicesAdded", listOf("[Landroid/media/AudioDeviceInfo;"), 2)
 )

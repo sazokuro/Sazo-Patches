@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-09T06:21:44",
-  "description": "### \ud83d\udc1b Bug Fixes\n\n* **Discord - Disable crash reporting:** Fixed `Disable crash reporting` failing to patch a native JNI method on the new Discord build\n",
-  "download_url": "https://github.com/sazokuro/Sazo-Patches/releases/download/v1.22.2/patches-1.22.2.mpp",
-  "page_url": "https://github.com/sazokuro/Sazo-Patches/releases/tag/v1.22.2",
+  "created_at": "2026-12-09T06:27:26",
+  "description": "### \ud83d\udc1b Bug Fixes\n\n* **Discord - Keep Bluetooth audio clear in calls:** Fixed expected call counts for `Le9/n;->k` and `Le9/m;->g` on the new Discord build\n",
+  "download_url": "https://github.com/sazokuro/Sazo-Patches/releases/download/v1.22.3/patches-1.22.3.mpp",
+  "page_url": "https://github.com/sazokuro/Sazo-Patches/releases/tag/v1.22.3",
   "signature_download_url": "",
-  "version": "1.22.2"
+  "version": "1.22.3"
 }

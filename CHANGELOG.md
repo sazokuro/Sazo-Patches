@@ -1,3 +1,9 @@
+## [1.22.3](https://github.com/sazokuro/Sazo-Patches/compare/v1.22.2...v1.22.3) (2026-12-09)
+
+### 🐛 Bug Fixes
+
+* **Discord - Keep Bluetooth audio clear in calls:** Fixed expected call counts for `Le9/n;->k` and `Le9/m;->g` on the new Discord build
+
 ## [1.22.2](https://github.com/sazokuro/Sazo-Patches/compare/v1.22.1...v1.22.2) (2026-12-09)
 
 ### 🐛 Bug Fixes
