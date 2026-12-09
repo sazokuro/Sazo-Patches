@@ -1,3 +1,9 @@
+## [1.22.2](https://github.com/sazokuro/Sazo-Patches/compare/v1.22.1...v1.22.2) (2026-12-09)
+
+### 🐛 Bug Fixes
+
+* **Discord - Disable crash reporting:** Fixed `Disable crash reporting` failing to patch a native JNI method on the new Discord build
+
 ## [1.22.1](https://github.com/sazokuro/Sazo-Patches/compare/v1.22.0...v1.22.1) (2026-12-09)
 
 ### 🐛 Bug Fixes
