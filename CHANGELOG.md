@@ -1,3 +1,9 @@
+## [1.22.1](https://github.com/sazokuro/Sazo-Patches/compare/v1.22.0...v1.22.1) (2026-12-09)
+
+### 🐛 Bug Fixes
+
+* **Discord - Bulk delete messages:** Fixed `Bulk delete messages` failing to patch on the new Discord build
+
 ## [1.22.0](https://github.com/sazokuro/Sazo-Patches/compare/v1.21.10...v1.22.0) (2026-12-09)
 
 ### 🚀 Updated App Support

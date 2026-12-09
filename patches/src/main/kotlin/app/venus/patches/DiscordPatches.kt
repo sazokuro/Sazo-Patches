@@ -981,8 +981,6 @@ internal fun scaleMessageGutterWidth(method: app.morphe.patcher.util.proxy.mutab
     if (method.definingClass != HIGHLIGHT_DRAWER || method.parameterTypes.map { it.toString() } != listOf("Landroid/graphics/Canvas;", "Landroid/view/View;") ||
         method.returnType != "V" || implementation.registerCount - 3 < 3)
         throw PatchException("HighlightedMessageDrawer.drawHighlight ABI changed")
-    if (implementation.instructions.firstOrNull()?.opcode == com.android.tools.smali.dexlib2.Opcode.IGET_OBJECT)
-        throw PatchException("${method.definingClass}->${method.name} already has a Venus guard; each method may only get one")
     requireUnpatched(method, "venus-")
     method.addInstructions(0, """
         iget-object v0, p0, $HIGHLIGHT_DRAWER->f:Ljava/lang/Object;
