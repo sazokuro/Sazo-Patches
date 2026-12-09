@@ -1,3 +1,9 @@
+## [1.22.8](https://github.com/sazokuro/Sazo-Patches/compare/v1.22.7...v1.22.8) (2026-12-09)
+
+### 🔧 Improvements
+
+* **Discord - Venus settings:** Move Quests to the top of Features and declutter the Badges page with unique row icons and collapsible help
+
 ## [1.22.7](https://github.com/sazokuro/Sazo-Patches/compare/v1.21.10...v1.22.7) (2026-12-09)
 
 ### 🚀 Updated App Support

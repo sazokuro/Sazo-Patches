@@ -77,7 +77,7 @@
     if (features.experiments) selectModules([584, 1392, 1403]);
     if (features.hideAnything) selectModules([14015, 15735, 15736, 9419, 10331, 16133, 16225, 12892, 12897, 12901, 12908, 12909, 13780, 14204, 15590, 17157, 15046, 8805, 9052, 10858, 12942, 14988, 14994, 14925, 14998, 11678, 11679, 14197, 10939, 7158, 14182, 14101, 17156, 17263, 13151, 12000, 10838, 17949, 16773, 17265, 17881, 17869, 11164, 9978, 13759, 12696, 10650, 13769, 8494, 9873]);
     if (features.voiceOptions) { targetModules[584] = 1; targetModules[11372] = 1; targetModules[6145] = 1; }
-    const revision = "1.22.7";
+    const revision = "1.22.8";
     // The Discord build these patches are pinned to (DiscordPatches.kt compatibleWith); shown on the About page.
     const DISCORD_VERSION = "351.11";
     // Module 120 owns setUpDefaltReactNativeEnvironment in this exact asset.
@@ -1880,8 +1880,8 @@
         toggle("advanced", "noHandsfree", "Keep Bluetooth audio clear in calls", "Headphones stay in music quality in calls. Your phone's mic picks up your voice.");
         withOptions("advanced", "fakeDeafen", "VENUS_FAKEDEAFEN", "Fake deafen", "Look deafened in a call while you can still hear. Choose whether your mic stays muted.", "Fake deafen", FakeDeafenSettings);
         withOptions("quests", "badges", "VENUS_BADGES", "Complete badges automatically", "Plays real PC games in the background for game time and unique games.", "Badges", BadgeSettings);
-        const listed = [["Messages", groups.messages], ["Sending", groups.sending], ["People", groups.people],
-            ["Servers", groups.servers], ["Appearance", groups.appearance], ["Quests", groups.quests], ["Advanced", groups.advanced]];
+        const listed = [["Quests", groups.quests], ["Messages", groups.messages], ["Sending", groups.sending], ["People", groups.people],
+            ["Servers", groups.servers], ["Appearance", groups.appearance], ["Advanced", groups.advanced]];
         const sections = listed.map(([label, ids]) => section(label, ids)).filter(entry => entry.settings.length);
         route(P, "Features", sections, undefined, venusIcon(16003, "PuzzlePieceIcon", icon));
         // Edit list: each feature again, with an eye instead of its switch; tapping the row hides or shows it too.
@@ -7855,7 +7855,7 @@
     function BadgeSettings() {
         useSettings("badges");
         React.useEffect(() => { if (enabled("badges")) badgeRefreshDirectory(false); }, []);
-        const [advanced, setAdvanced] = React.useState(false), [granting, setGranting] = React.useState(false);
+        const [advanced, setAdvanced] = React.useState(false), [granting, setGranting] = React.useState(false), [showHow, setShowHow] = React.useState(false);
         const [pickingGame, setPickingGame] = React.useState(false), [gameQuery, setGameQuery] = React.useState("");
         const [pickingAnime, setPickingAnime] = React.useState(false), [animeQuery, setAnimeQuery] = React.useState(""), [pickingCrEp, setPickingCrEp] = React.useState(false), [editingCrEp, setEditingCrEp] = React.useState(false);
         const [, crForceRedraw] = React.useState(0);
@@ -7902,7 +7902,7 @@
                         key: "crSwitch",
                         label: tr("Watching Crunchyroll"),
                         subLabel: crOn ? (String(settings.crTitle || "Anime") + " • " + seCode + " (" + prog.pct + "%)") : tr("Official Watching Crunchyroll status with vertical poster, S#E#, progress bar & Watch buttons"),
-                        icon: rowIcon(9514, "GameControllerIcon"),
+                        icon: rowIcon(11187, "VideoIcon"),
                         value: crOn,
                         disabled: false,
                         onValueChange: () => { haptic("ImpactLight"); animateLayout(); crSet("crunchyrollRpc", !settings.crunchyrollRpc); }
@@ -7919,12 +7919,12 @@
                                     el(RN.View, {style:[s.fill, {width:prog.pct + "%", backgroundColor:"#5865f2"}]})),
                                 el(RN.Text, {style:{color:"#949ba4", fontSize:11}}, crFormatTime(prog.elapsed) + " / " + crFormatTime(prog.total) + " (" + prog.pct + "%)")))
                     ) : null,
-                    actionRow(ui, "crPick",
+                    crOn ? actionRow(ui, "crPick",
                         String(settings.crTitle || "Search & pick anime"),
-                        crOn ? (seCode + " - " + epTitle + " • Tap to search any anime") : tr("Tap to pick from instant list or search any anime"),
+                        seCode + " - " + epTitle + " • Tap to search any anime",
                         () => { haptic("SELECTION"); animateLayout(); const next = !pickingAnime; setPickingAnime(next); if (next && !crState.searchResults.length) crState.searchResults = CR_INSTANT_CATALOG; },
-                        false, false, rowIcon(9514, "GameControllerIcon")),
-                    pickingAnime ? el(RN.View, {key:"crPicker", style:[s.card, {gap:10}]},
+                        false, false, rowIcon(7017, "MagnifyingGlassIcon")) : null,
+                    crOn && pickingAnime ? el(RN.View, {key:"crPicker", style:[s.card, {gap:10}]},
                         inputWithButton(ui, "crSearchInput",
                             {value:animeQuery, placeholder:tr("Search any anime (e.g. Lain, Sonny Boy, Haikyu)"), autoCorrect:false, editable:true, returnKeyType:"search", onSubmitEditing:() => crSearchAnime(animeQuery)},
                             text => {
@@ -7942,7 +7942,7 @@
                             "S" + (item.season || 1) + " • " + (item.episodes ? item.episodes + " eps • " : "") + crFormatTime((item.durationSec || 1420) * 1000),
                             () => { haptic("SELECTION"); animateLayout(); setPickingAnime(false); crSelectAnime(item); },
                             false, false,
-                            item.imageUrl ? el(RN.Image, {source:{uri:item.imageUrl}, style:{width:32, height:48, borderRadius:6}}) : rowIcon(9514, "GameControllerIcon")))) : null,
+                            item.imageUrl ? el(RN.Image, {source:{uri:item.imageUrl}, style:{width:32, height:48, borderRadius:6}}) : rowIcon(11187, "VideoIcon")))) : null,
                     crOn ? actionRow(ui, "crEpSelectorToggle",
                         "Select Season & Episode (" + seCode + ")",
                         "Current: E" + curEp + " — " + epTitle + " (1 to " + maxEps + " eps)",
@@ -7952,7 +7952,7 @@
                             setPickingCrEp(next);
                             if (next) crFetchFullEpisodeList(settings.crMalId, settings.crSeriesId, settings.crTitle, maxEps, curSeason);
                         },
-                        false, false, rowIcon(11630, "RefreshIcon")) : null,
+                        false, false, rowIcon(6393, "ClipboardListIcon")) : null,
                     crOn && pickingCrEp ? el(RN.View, {key:"crEpPickerBox", style:[s.card, {gap:10}]},
                         el(RN.Text, {style:{color:"#b5bac1", fontSize:12, fontWeight:"600"}}, "Season"),
                         venusSegmented({
@@ -7969,17 +7969,17 @@
                         "Next: E" + nextEpNum + " — " + nextEpTitle,
                         "Episode " + nextEpNum + " of " + maxEps + " • Resets progress bar to 00:00",
                         () => { haptic("SELECTION"); animateLayout(); crSetEpisodeNumber(nextEpNum, true); },
-                        false, false, rowIcon(11630, "RefreshIcon")) : null,
+                        false, false, rowIcon(8674, "PlayIcon")) : null,
                     crOn && curEp > 1 ? actionRow(ui, "crPrevEp",
                         "Previous: E" + (curEp - 1),
                         "Switch back to Episode " + (curEp - 1) + " of " + maxEps,
                         () => { haptic("SELECTION"); animateLayout(); crSetEpisodeNumber(curEp - 1, true); },
-                        false, false, rowIcon(11630, "RefreshIcon")) : null,
+                        false, false, rowIcon(12093, "UndoIcon")) : null,
                     crOn ? actionRow(ui, "crEditEp",
                         editingCrEp ? "Hide custom title & button links editor" : "Custom Title / Runtime / Watch Links",
                         seCode + " • " + crFormatTime(crDurationMs()),
                         () => { haptic("SELECTION"); animateLayout(); setEditingCrEp(!editingCrEp); },
-                        false, false, rowIcon(11630, "RefreshIcon")) : null,
+                        false, false, rowIcon(10023, "PencilIcon")) : null,
                     crOn && editingCrEp ? el(RN.View, {key:"crEditor", style:[s.card, {gap:10}]},
                         inputWithButton(ui, "crEpTitleIn",
                             {value:String(settings.crEpisodeTitle || ""), placeholder:"Custom episode title (2nd line)", editable:true},
@@ -8005,6 +8005,7 @@
                         key: "crAutoNextSwitch",
                         label: tr("Auto-advance to next episode"),
                         subLabel: tr("When the progress bar reaches 100%, automatically start the next episode"),
+                        icon: rowIcon(11630, "RefreshIcon"),
                         value: !!settings.crAutoNext,
                         disabled: false,
                         onValueChange: () => { haptic("ImpactLight"); crSet("crAutoNext", !settings.crAutoNext); }
@@ -8017,7 +8018,12 @@
                  trailing:Button ? el(Button, {text:tr("Turn on"), size:"sm", variant:"primary", onPress:() => { haptic("SELECTION"); badgeTurnOnPersonalization(); }}) : null}) : null,
             // Off, progress never loads, so the card would only say "Loading progress" three times.
             on || BADGE_ROWS.some(([key]) => badgeInfo(key)) ? badgeProgressCard(s, on) : null,
-            on ? badgeHowCard(s) : null,
+            on ? el(Group, {key:"howGroup"},
+                actionRow(ui, "howToggle", "How it works",
+                    showHow ? null : "When games count, how hours add up, and when they show.",
+                    () => { haptic("SELECTION"); animateLayout(); setShowHow(!showHow); },
+                    false, false, rowIcon(5145, "CircleInformationIcon"))) : null,
+            on && showHow ? badgeHowCard(s) : null,
             el(Group, {key:"types", title:tr("What to count")},
                 switchRow(Switch, "badgesGameTime", "Game time", "Plays games in the background, toward Hours Played.", rowIcon(5150, "ClockIcon")),
                 switchRow(Switch, "badgesUniqueGames", "Unique games", "Switches to a game you haven't played yet, toward Unique Games Played.", rowIcon(9514, "GameControllerIcon"))),
@@ -8030,7 +8036,7 @@
                 venusSegmented({key:"platformSeg", value:badgePlatform(settings.badgesPlatform), disabled:!on, onChange:value => setSetting("badgesPlatform", value),
                     items:[{value:"desktop", label:tr("Desktop")}, {value:"ps5", label:"PS5"}]})),
             settings.badgesUniqueGames && !badgeManualLockedId() ? el(Group, {key:"holdGroup", title:tr("Duration")},
-                switchRow(Switch, "badgesHoldGame", "Hold until stopped", "Keep playing the current game instead of switching on a timer.", rowIcon(5150, "ClockIcon"))) : null,
+                switchRow(Switch, "badgesHoldGame", "Hold until stopped", "Keep playing the current game instead of switching on a timer.", rowIcon(8495, "LockIcon"))) : null,
             settings.badgesUniqueGames && !settings.badgesHoldGame && !badgeManualLockedId() ? el(PresetOrCustom, {key:"cycle", title:"Switch games every", value:settings.badgesCycleMinutes, disabled:!on,
                 min:BADGE_CYCLE_MIN, max:BADGE_CYCLE_MAX, placeholder:15,
                 inputLabel:tr("Minutes, {min} to {max}", {min:BADGE_CYCLE_MIN, max:BADGE_CYCLE_MAX}),
@@ -8039,7 +8045,7 @@
                 presets:BADGE_CYCLE_PRESETS.map(n => ({value:n, label:tr("{n} min", {n})})),
                 hint:"Every 15 minutes reaches all 100 games for the top tier in about a day. After that, games stop switching."}) : null,
             !settings.badgesUniqueGames || badgeManualLockedId() ? el(Group, {key:"timedStopGroup", title:tr("Play duration")},
-                switchRow(Switch, "badgesTimedStop", "Stop after a set time", "Automatically turn off after the chosen duration.", rowIcon(5150, "ClockIcon"))) : null,
+                switchRow(Switch, "badgesTimedStop", "Stop after a set time", "Automatically turn off after the chosen duration.", rowIcon(14205, "UserClockIcon"))) : null,
             (!settings.badgesUniqueGames || badgeManualLockedId()) && settings.badgesTimedStop ? el(PresetOrCustom, {key:"playDuration", title:"Play for", value:badgePlayMinutes(settings.badgesPlayMinutes), disabled:!on,
                 min:BADGE_CYCLE_MIN, max:BADGE_CYCLE_MAX, placeholder:60,
                 inputLabel:tr("Minutes, {min} to {max}", {min:BADGE_CYCLE_MIN, max:BADGE_CYCLE_MAX}),
@@ -8064,17 +8070,17 @@
                         actionRow(ui, "pickGame", lockedId ? tr("Locked: {name}", {name:lockedGame.name}) : tr("Choose or search game"),
                             lockedId ? tr("App ID: {id}. Tap to change.", {id:lockedId}) : tr("Automatic mode rotates games. Tap to lock a specific game or App ID."),
                             () => { haptic("SELECTION"); animateLayout(); const next = !pickingGame; setPickingGame(next); if (next && !badges.catalog) badgeCatalog().then(() => notify("badges")); },
-                            false, false, rowIcon(9514, "GameControllerIcon")),
+                            false, false, rowIcon(7017, "MagnifyingGlassIcon")),
                         lockedId ? actionRow(ui, "clearLock", "Clear game lock", "Resume automatic game rotation.",
                             () => { haptic("SELECTION"); animateLayout(); setSetting("badgesManualGameId", ""); setSetting("badgesManualGameName", ""); setPickingGame(false); },
-                            false, false, rowIcon(11630, "RefreshIcon")) : null),
+                            false, false, rowIcon(6573, "CircleXIcon")) : null),
                     pickingGame ? el(RN.View, {key:"picker", style:[s.card, {gap:10}]},
                         inputWithButton(ui, "searchInput", {value:gameQuery, placeholder:tr("Search game name or paste App ID"), autoCorrect:false, editable:true},
                             text => setGameQuery(String(text || "")), "Lock ID", () => { if (directId) pickGame(directId, ""); }, !directId),
                         matches.map(g => actionRow(ui, "g:" + g.id, g.name, g.id, () => pickGame(g.id, g.name), false, false, rowIcon(9514, "GameControllerIcon")))) : null);
             })(),
             on ? el(Group, {key:"actions", title:tr("Manage")},
-                badges.current && settings.badgesUniqueGames && !badgeManualLockedId() && !badgeVarietyDone() ? actionRow(ui, "next", "Switch to the next game now", null, () => { haptic("SELECTION"); badgeNextGame(); }, false, false, rowIcon(9514, "GameControllerIcon")) : null,
+                badges.current && settings.badgesUniqueGames && !badgeManualLockedId() && !badgeVarietyDone() ? actionRow(ui, "next", "Switch to the next game now", null, () => { haptic("SELECTION"); badgeNextGame(); }, false, false, rowIcon(10604, "ArrowSmallRightIcon")) : null,
                 actionRow(ui, "refresh", "Refresh badge progress", "Discord can take a day or two to add new play time.", () => { haptic("SELECTION"); badgeRefreshDirectory(true); }, false, false, rowIcon(11630, "RefreshIcon")),
                 actionRow(ui, "advanced", advanced ? "Hide advanced" : "Advanced", advanced ? null : "Add hours now. Risky.", () => { haptic("SELECTION"); animateLayout(); setAdvanced(!advanced); setGranting(false); }, false, false, rowIcon(16625, "WrenchIcon"))) : null,
             on && advanced ? el(RN.View, {key:"advancedBox", style:{gap:10}},
