@@ -8020,7 +8020,7 @@
             on || BADGE_ROWS.some(([key]) => badgeInfo(key)) ? badgeProgressCard(s, on) : null,
             on ? el(Group, {key:"howGroup"},
                 actionRow(ui, "howToggle", "How it works",
-                    showHow ? null : "When games count, how hours add up, and when they show.",
+                    null,
                     () => { haptic("SELECTION"); animateLayout(); setShowHow(!showHow); },
                     false, false, rowIcon(5145, "CircleInformationIcon"))) : null,
             on && showHow ? badgeHowCard(s) : null,
