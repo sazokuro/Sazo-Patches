@@ -1,3 +1,9 @@
+## [1.22.5](https://github.com/sazokuro/Sazo-Patches/compare/v1.22.4...v1.22.5) (2026-12-09)
+
+### 🐛 Bug Fixes
+
+* **Discord:** Fixed startup crashes from `kotlin/jvm/internal/Intrinsics` in extensions and `La9/a;->invoke` bundle loader hook on the new Discord build
+
 ## [1.22.4](https://github.com/sazokuro/Sazo-Patches/compare/v1.22.3...v1.22.4) (2026-12-09)
 
 ### 🐛 Bug Fixes

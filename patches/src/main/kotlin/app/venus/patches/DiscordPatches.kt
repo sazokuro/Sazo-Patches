@@ -153,15 +153,20 @@ internal fun skipLaunchOtaChecks(method: app.morphe.patcher.util.proxy.mutableTy
 
 internal fun pinPackagedDiscordBundle(method: app.morphe.patcher.util.proxy.mutableTypes.MutableMethod) {
     // Pin JS execution to the inspected packaged bundle, avoiding incompatible OTA cache bundles.
-    if ((method.implementation?.registerCount ?: 0) - 1 < 3)
-        throw PatchException("Bundle loader no longer has three safe scratch registers")
-    method.addInstructions(0, """
-        iget-object v0, p0, La9/a;->e:Lcom/discord/MainApplication;
-        const-string v1, "assets://index.android.bundle"
-        const/4 v2, 0x0
-        invoke-static {v0, v1, v2}, Lcom/facebook/react/bridge/JSBundleLoader;->createAssetLoader(Landroid/content/Context;Ljava/lang/String;Z)Lcom/facebook/react/bridge/JSBundleLoader;
-        move-result-object v0
-        return-object v0
+    val code = method.implementation?.instructions?.toList() ?: throw PatchException("Bundle loader has no code")
+    val index = code.indexOfFirst {
+        it.opcode == com.android.tools.smali.dexlib2.Opcode.INVOKE_VIRTUAL &&
+            ((it as com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction).reference as? com.android.tools.smali.dexlib2.iface.reference.MethodReference)?.let { r ->
+                r.definingClass == "Lcom/facebook/react/bridge/JSBundleLoader\$Companion;" && r.name == "createFileLoader"
+            } == true
+    }
+    if (index < 0) throw PatchException("Bundle loader no longer calls createFileLoader")
+    val call = code[index] as com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+    val companion = "v${call.registerC}"
+    val arg = "v${call.registerD}"
+    method.replaceInstruction(index, "const-string $arg, \"assets://index.android.bundle\"")
+    method.addInstructions(index + 1, """
+        invoke-virtual {$companion, v5, $arg, v3}, Lcom/facebook/react/bridge/JSBundleLoader${'$'}Companion;->createAssetLoader(Landroid/content/Context;Ljava/lang/String;Z)Lcom/facebook/react/bridge/JSBundleLoader;
     """)
 }
 

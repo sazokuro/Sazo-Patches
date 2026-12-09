@@ -664,6 +664,7 @@ def build():
     voice_classes = BUILD / "voice-classes.jar"
     voice_sources = sorted((ROOT / "extensions/voice/src/main/kotlin").rglob("*.kt"))
     run(compiler, "-no-stdlib", "-no-reflect", "-language-version", "2.1", "-api-version", "2.1", "-Xsuppress-version-warnings",
+        "-Xno-param-assertions", "-Xno-call-assertions", "-Xno-receiver-assertions",
         "-jvm-target", "11", "-Xlambdas=class", "-cp",
         f"{TOOLS / 'android.jar'}:{TOOLS / 'morphe.jar'}:{stubs}",
         *voice_sources, "-d", voice_classes)
@@ -688,6 +689,7 @@ def build():
     # Force system font: the same Java-only rules as the voice extension.
     font_classes = BUILD / "font-classes.jar"
     run(compiler, "-no-stdlib", "-no-reflect", "-language-version", "2.1", "-api-version", "2.1", "-Xsuppress-version-warnings",
+        "-Xno-param-assertions", "-Xno-call-assertions", "-Xno-receiver-assertions",
         "-jvm-target", "11", "-Xlambdas=class", "-cp", f"{TOOLS / 'android.jar'}:{TOOLS / 'morphe.jar'}:{stubs}",
         *sorted((ROOT / "extensions/font/src/main/kotlin").rglob("*.kt")), "-d", font_classes)
     with zipfile.ZipFile(font_classes) as native:
@@ -708,6 +710,7 @@ def build():
     # Force system emojis: the same Java-only rules again.
     emoji_classes = BUILD / "emoji-classes.jar"
     run(compiler, "-no-stdlib", "-no-reflect", "-language-version", "2.1", "-api-version", "2.1", "-Xsuppress-version-warnings",
+        "-Xno-param-assertions", "-Xno-call-assertions", "-Xno-receiver-assertions",
         "-jvm-target", "11", "-Xlambdas=class", "-cp", f"{TOOLS / 'android.jar'}:{TOOLS / 'morphe.jar'}:{stubs}",
         *sorted((ROOT / "extensions/emoji/src/main/kotlin").rglob("*.kt")), "-d", emoji_classes)
     with zipfile.ZipFile(emoji_classes) as native:
@@ -728,6 +731,7 @@ def build():
     # Settings languages: the same Java-only rules again.
     i18n_classes = BUILD / "i18n-classes.jar"
     run(compiler, "-no-stdlib", "-no-reflect", "-language-version", "2.1", "-api-version", "2.1", "-Xsuppress-version-warnings",
+        "-Xno-param-assertions", "-Xno-call-assertions", "-Xno-receiver-assertions",
         "-jvm-target", "11", "-Xlambdas=class", "-cp", f"{TOOLS / 'android.jar'}:{TOOLS / 'morphe.jar'}:{stubs}",
         *sorted((ROOT / "extensions/i18n/src/main/kotlin").rglob("*.kt")), "-d", i18n_classes)
     with zipfile.ZipFile(i18n_classes) as native:
@@ -748,6 +752,7 @@ def build():
     # Material You colors: the same Java-only rules again.
     monet_classes = BUILD / "monet-classes.jar"
     run(compiler, "-no-stdlib", "-no-reflect", "-language-version", "2.1", "-api-version", "2.1", "-Xsuppress-version-warnings",
+        "-Xno-param-assertions", "-Xno-call-assertions", "-Xno-receiver-assertions",
         "-jvm-target", "11", "-Xlambdas=class", "-cp", f"{TOOLS / 'android.jar'}:{TOOLS / 'morphe.jar'}:{stubs}",
         *sorted((ROOT / "extensions/monet/src/main/kotlin").rglob("*.kt")), "-d", monet_classes)
     with zipfile.ZipFile(monet_classes) as native:
@@ -768,6 +773,7 @@ def build():
     # Chat row decorations (Bulk delete right-side selection circle): Java-only rules again.
     chat_classes = BUILD / "chat-classes.jar"
     run(compiler, "-no-stdlib", "-no-reflect", "-language-version", "2.1", "-api-version", "2.1", "-Xsuppress-version-warnings",
+        "-Xno-param-assertions", "-Xno-call-assertions", "-Xno-receiver-assertions",
         "-jvm-target", "11", "-Xlambdas=class", "-cp", f"{TOOLS / 'android.jar'}:{TOOLS / 'morphe.jar'}:{stubs}",
         *sorted((ROOT / "extensions/chat/src/main/kotlin").rglob("*.kt")), "-d", chat_classes)
     with zipfile.ZipFile(chat_classes) as native:
@@ -788,6 +794,7 @@ def build():
     # Keep Bluetooth audio clear in calls: Java-only rules again.
     audio_classes = BUILD / "audio-classes.jar"
     run(compiler, "-no-stdlib", "-no-reflect", "-language-version", "2.1", "-api-version", "2.1", "-Xsuppress-version-warnings",
+        "-Xno-param-assertions", "-Xno-call-assertions", "-Xno-receiver-assertions",
         "-jvm-target", "11", "-Xlambdas=class", "-cp", f"{TOOLS / 'android.jar'}:{TOOLS / 'morphe.jar'}:{stubs}",
         *sorted((ROOT / "extensions/audio/src/main/kotlin").rglob("*.kt")), "-d", audio_classes)
     with zipfile.ZipFile(audio_classes) as native:
@@ -808,6 +815,7 @@ def build():
     # Keep media playing: Java-only rules again (it reaches Discord's player through reflection, so no host stubs).
     media_classes = BUILD / "media-classes.jar"
     run(compiler, "-no-stdlib", "-no-reflect", "-language-version", "2.1", "-api-version", "2.1", "-Xsuppress-version-warnings",
+        "-Xno-param-assertions", "-Xno-call-assertions", "-Xno-receiver-assertions",
         "-jvm-target", "11", "-Xlambdas=class", "-cp", f"{TOOLS / 'android.jar'}:{TOOLS / 'morphe.jar'}:{stubs}",
         *sorted((ROOT / "extensions/media/src/main/kotlin").rglob("*.kt")), "-d", media_classes)
     with zipfile.ZipFile(media_classes) as native:
@@ -829,6 +837,7 @@ def build():
     # Crash screen and troubleshooting logs (part of Venus settings): Java-only rules again.
     diag_classes = BUILD / "diag-classes.jar"
     run(compiler, "-no-stdlib", "-no-reflect", "-language-version", "2.1", "-api-version", "2.1", "-Xsuppress-version-warnings",
+        "-Xno-param-assertions", "-Xno-call-assertions", "-Xno-receiver-assertions",
         "-jvm-target", "11", "-Xlambdas=class", "-cp", f"{TOOLS / 'android.jar'}:{TOOLS / 'morphe.jar'}:{stubs}",
         *sorted((ROOT / "extensions/diag/src/main/kotlin").rglob("*.kt")), "-d", diag_classes)
     with zipfile.ZipFile(diag_classes) as native:
@@ -850,6 +859,7 @@ def build():
     # Compress big files (photos and audio): the same Java-only rules again.
     compress_classes = BUILD / "compress-classes.jar"
     run(compiler, "-no-stdlib", "-no-reflect", "-language-version", "2.1", "-api-version", "2.1", "-Xsuppress-version-warnings",
+        "-Xno-param-assertions", "-Xno-call-assertions", "-Xno-receiver-assertions",
         "-jvm-target", "11", "-Xlambdas=class", "-cp", f"{TOOLS / 'android.jar'}:{TOOLS / 'morphe.jar'}:{stubs}",
         *sorted((ROOT / "extensions/compress/src/main/kotlin").rglob("*.kt")), "-d", compress_classes)
     with zipfile.ZipFile(compress_classes) as native:
