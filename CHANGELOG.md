@@ -1,44 +1,8 @@
-## [1.22.6](https://github.com/sazokuro/Sazo-Patches/compare/v1.22.5...v1.22.6) (2026-12-09)
-
-### 🐛 Bug Fixes
-
-* **Discord - Force system font:** Fixed `NoSuchMethodError` on `Lqo/b;->getNearestStyle` by reading `Lqo/b;` weight and italic fields directly
-
-## [1.22.5](https://github.com/sazokuro/Sazo-Patches/compare/v1.22.4...v1.22.5) (2026-12-09)
-
-### 🐛 Bug Fixes
-
-* **Discord:** Fixed startup crashes from `kotlin/jvm/internal/Intrinsics` in extensions and `La9/a;->invoke` bundle loader hook on the new Discord build
-
-## [1.22.4](https://github.com/sazokuro/Sazo-Patches/compare/v1.22.3...v1.22.4) (2026-12-09)
-
-### 🐛 Bug Fixes
-
-* **Discord - Keep media playing:** Fixed `Keep media playing` failing to match `Lkc/d1;` on the new Discord build
-
-## [1.22.3](https://github.com/sazokuro/Sazo-Patches/compare/v1.22.2...v1.22.3) (2026-12-09)
-
-### 🐛 Bug Fixes
-
-* **Discord - Keep Bluetooth audio clear in calls:** Fixed expected call counts for `Le9/n;->k` and `Le9/m;->g` on the new Discord build
-
-## [1.22.2](https://github.com/sazokuro/Sazo-Patches/compare/v1.22.1...v1.22.2) (2026-12-09)
-
-### 🐛 Bug Fixes
-
-* **Discord - Disable crash reporting:** Fixed `Disable crash reporting` failing to patch a native JNI method on the new Discord build
-
-## [1.22.1](https://github.com/sazokuro/Sazo-Patches/compare/v1.22.0...v1.22.1) (2026-12-09)
-
-### 🐛 Bug Fixes
-
-* **Discord - Bulk delete messages:** Fixed `Bulk delete messages` failing to patch on the new Discord build
-
-## [1.22.0](https://github.com/sazokuro/Sazo-Patches/compare/v1.21.10...v1.22.0) (2026-12-09)
+## [1.22.7](https://github.com/sazokuro/Sazo-Patches/compare/v1.21.10...v1.22.7) (2026-12-09)
 
 ### 🚀 Updated App Support
 
-* **Discord:** Add support for `357.13 - Stable`
+* **Discord:** Restore support for `351.11 - Stable`
 
 ## [1.21.10](https://github.com/sazokuro/Sazo-Patches/compare/v1.21.9...v1.21.10) (2026-12-05)
 

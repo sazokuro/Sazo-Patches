@@ -742,13 +742,9 @@ def build():
     i18n_dex.mkdir(exist_ok=True)
     for stale in i18n_dex.glob("classes*.dex"):
         stale.unlink()
-    intrinsics_classes = BUILD / "intrinsics-classes"
-    intrinsics_classes.mkdir(exist_ok=True)
-    run("javac", "--release", "11", "-d", intrinsics_classes,
-        *sorted((ROOT / "extensions/i18n/src/main/java").rglob("*.java")))
     run("java", "-Xmx384m", "-cp", TOOLS / "r8.jar", "com.android.tools.r8.D8",
         "--release", "--min-api", "26", "--lib", TOOLS / "android.jar",
-        "--classpath", stubs, "--output", i18n_dex, i18n_classes, *sorted(intrinsics_classes.rglob("*.class")))
+        "--classpath", stubs, "--output", i18n_dex, i18n_classes)
     # Material You colors: the same Java-only rules again.
     monet_classes = BUILD / "monet-classes.jar"
     run(compiler, "-no-stdlib", "-no-reflect", "-language-version", "2.1", "-api-version", "2.1", "-Xsuppress-version-warnings",
